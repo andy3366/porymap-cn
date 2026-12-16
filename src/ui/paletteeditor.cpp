@@ -190,14 +190,14 @@ void PaletteEditor::on_actionRedo_triggered() {
 }
 
 void PaletteEditor::on_actionImport_Palette_triggered() {
-    QString filepath = FileDialog::getOpenFileName(this, "Import Tileset Palette", "", "Palette Files (*.pal *.act *tpl *gpl)");
+    QString filepath = FileDialog::getOpenFileName(this, tr("Import Tileset Palette"), "", tr("Palette Files (*.pal *.act *tpl *gpl)"));
     if (filepath.isEmpty()) {
         return;
     }
     bool error = false;
     QList<QRgb> palette = PaletteUtil::parse(filepath, &error);
     if (error) {
-        RecentErrorMessage::show(QStringLiteral("Failed to import palette."), this);
+        RecentErrorMessage::show(tr("Failed to import palette."), this);
         return;
     }
     while (palette.length() < this->numColors) {
@@ -270,9 +270,9 @@ void PaletteEditor::setColorInputTitles(bool showUnused) {
     QSet<int> unusedColorIds = showUnused ? getUnusedColorIds() : QSet<int>();
     ui->label_AllColorsUsed->setVisible(showUnused && unusedColorIds.isEmpty());
     for (int i = 0; i < this->colorInputs.length(); i++) {
-        QString title = QString("Color %1").arg(i);
+        QString title = tr("Color %1").arg(i);
         if (unusedColorIds.contains(i)) {
-            title.append(QStringLiteral(" (Unused)"));
+            title.append(tr(" (Unused)"));
         }
         this->colorInputs.at(i)->setTitle(title);
     }

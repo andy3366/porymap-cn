@@ -64,7 +64,7 @@ void NewMapConnectionDialog::setWarningVisible(bool visible) {
 }
 
 bool NewMapConnectionDialog::askReplaceConnection(MapConnection *connection, const QString &newMapName) {
-    QString message = QString("%1 already has a %2 connection to '%3'. Replace it with a %2 connection to '%4'?")
+    QString message = tr("%1 already has a %2 connection to '%3'. Replace it with a %2 connection to '%4'?")
                                 .arg(m_map->name())
                                 .arg(connection->direction())
                                 .arg(connection->targetMapName())

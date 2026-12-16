@@ -171,37 +171,37 @@ void MapRuler::updateStatus(Qt::Corner corner) {
     switch (corner)
     {
     case Qt::TopLeftCorner:
-        statusMessage = QString("Ruler: Left %1, Up %2\nStart(%3, %4), End(%5, %6)").arg(width()).arg(height())
+        statusMessage = tr("Ruler: Left %1, Up %2\nStart(%3, %4), End(%5, %6)").arg(width()).arg(height())
                         .arg(anchor().x()).arg(anchor().y()).arg(endPos().x()).arg(endPos().y());
         break;
     case Qt::BottomLeftCorner:
-        statusMessage = QString("Ruler: Left %1").arg(width());
+        statusMessage = tr("Ruler: Left %1").arg(width());
         if (deltaY())
-            statusMessage += QString(", Down %1").arg(height());
-        statusMessage += QString("\nStart(%1, %2), End(%3, %4)")
+            statusMessage += tr(", Down %1").arg(height());
+        statusMessage += tr("\nStart(%1, %2), End(%3, %4)")
                         .arg(anchor().x()).arg(anchor().y()).arg(endPos().x()).arg(endPos().y());
         break;
     case Qt::TopRightCorner:
-        statusMessage = QString("Ruler: ");
+        statusMessage = tr("Ruler: ");
         if (deltaX())
-            statusMessage += QString("Right %1, ").arg(width());
-        statusMessage += QString("Up %1\nStart(%2, %3), End(%4, %5)").arg(height())
+            statusMessage += tr("Right %1, ").arg(width());
+        statusMessage += tr("Up %1\nStart(%2, %3), End(%4, %5)").arg(height())
                         .arg(anchor().x()).arg(anchor().y()).arg(endPos().x()).arg(endPos().y());
         break;
     case Qt::BottomRightCorner:
-        statusMessage = QString("Ruler: ");
+        statusMessage = tr("Ruler: ");
         if (deltaX() || deltaY()) {
             if (deltaX())
-                statusMessage += QString("Right %1").arg(width());
+                statusMessage += tr("Right %1").arg(width());
             if (deltaY()) {
                 if (deltaX())
                     statusMessage += ", ";
-                statusMessage += QString("Down: %1").arg(height());
+                statusMessage += tr("Down: %1").arg(height());
             }
-            statusMessage += QString("\nStart(%1, %2), End(%3, %4)")
+            statusMessage += tr("\nStart(%1, %2), End(%3, %4)")
                             .arg(anchor().x()).arg(anchor().y()).arg(endPos().x()).arg(endPos().y());
         } else {
-            statusMessage += QString("0\nStart(%1, %2)")
+            statusMessage += tr("0\nStart(%1, %2)")
                             .arg(anchor().x()).arg(anchor().y());
         }
         break;

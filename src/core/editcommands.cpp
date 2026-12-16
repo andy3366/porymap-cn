@@ -52,7 +52,7 @@ void renderBlocks(Layout *layout, bool ignoreCache = false) {
 PaintMetatile::PaintMetatile(Layout *layout,
     const Blockdata &oldMetatiles, const Blockdata &newMetatiles,
     unsigned actionId, QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Paint Metatiles");
+    setText(QCoreApplication::translate("EditCommands", "Paint Metatiles"));
 
     this->layout = layout;
     this->oldMetatiles = oldMetatiles;
@@ -106,7 +106,7 @@ bool PaintMetatile::mergeWith(const QUndoCommand *command) {
 PaintBorder::PaintBorder(Layout *layout,
     const Blockdata &oldBorder, const Blockdata &newBorder,
     unsigned actionId, QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Paint Border");
+    setText(QCoreApplication::translate("EditCommands", "Paint Border"));
 
     this->layout = layout;
     this->oldBorder = oldBorder;
@@ -146,7 +146,7 @@ void PaintBorder::undo() {
 ShiftMetatiles::ShiftMetatiles(Layout *layout,
     const Blockdata &oldMetatiles, const Blockdata &newMetatiles,
     unsigned actionId, QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Shift Metatiles");
+    setText(QCoreApplication::translate("EditCommands", "Shift Metatiles"));
 
     this->layout = layout;
     this->oldMetatiles = oldMetatiles;
@@ -202,7 +202,7 @@ ResizeLayout::ResizeLayout(Layout *layout, QSize oldLayoutDimensions, QMargins n
     QSize oldBorderDimensions, QSize newBorderDimensions,
     const Blockdata &oldBorder, const Blockdata &newBorder,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Resize Map");
+    setText(QCoreApplication::translate("EditCommands", "Resize Map"));
 
     this->layout = layout;
 
@@ -269,7 +269,7 @@ void ResizeLayout::undo() {
 EventMove::EventMove(QList<Event *> events,
     int deltaX, int deltaY, unsigned actionId,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Move Event");
+    setText(QCoreApplication::translate("EditCommands", "Move Event"));
 
     this->events = events;
 
@@ -322,7 +322,7 @@ EventShift::EventShift(QList<Event *> events,
     QUndoCommand *parent) 
   : EventMove(events, deltaX, deltaY, actionId, parent) {
     this->events = events;
-    setText("Shift Events");
+    setText(QCoreApplication::translate("EditCommands", "Shift Events"));
 }
 
 int EventShift::id() const {
@@ -335,7 +335,7 @@ int EventShift::id() const {
 
 EventCreate::EventCreate(Editor *editor, Map *map, Event *event,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Create Event");
+    setText(QCoreApplication::translate("EditCommands", "Create Event"));
 
     this->editor = editor;
 
@@ -371,9 +371,9 @@ EventDelete::EventDelete(Editor *editor, Map *map,
     QList<Event *> selectedEvents, Event *nextSelectedEvent,
     QUndoCommand *parent) : QUndoCommand(parent) {
     if (selectedEvents.size() > 1) {
-        setText("Delete Events");
+        setText(QCoreApplication::translate("EditCommands", "Delete Events"));
     } else {
-        setText("Delete Event");
+        setText(QCoreApplication::translate("EditCommands", "Delete Event"));
     }
 
     this->editor = editor;
@@ -421,9 +421,9 @@ EventDuplicate::EventDuplicate(Editor *editor, Map *map,
     QList<Event *> selectedEvents,
     QUndoCommand *parent) : QUndoCommand(parent) {
     if (selectedEvents.size() > 1) {
-        setText("Duplicate Events");
+        setText(QCoreApplication::translate("EditCommands", "Duplicate Events"));
     } else {
-        setText("Duplicate Event");
+        setText(QCoreApplication::translate("EditCommands", "Duplicate Event"));
     }
 
     this->editor = editor;
@@ -467,9 +467,9 @@ EventPaste::EventPaste(Editor *editor, Map *map,
     QList<Event *> pastedEvents,
     QUndoCommand *parent) : EventDuplicate(editor, map, pastedEvents, parent) {
     if (pastedEvents.size() > 1) {
-        setText("Paste Events");
+        setText(QCoreApplication::translate("EditCommands", "Paste Events"));
     } else {
-        setText("Paste Event");
+        setText(QCoreApplication::translate("EditCommands", "Paste Event"));
     }
 }
 
@@ -487,7 +487,7 @@ ScriptEditLayout::ScriptEditLayout(Layout *layout,
         QSize oldBorderDimensions, QSize newBorderDimensions,
         const Blockdata &oldBorder, const Blockdata &newBorder,
         QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Script Edit Layout");
+    setText(QCoreApplication::translate("EditCommands", "Script Edit Layout"));
 
     this->layout = layout;
 
@@ -570,7 +570,7 @@ void ScriptEditLayout::undo() {
 
 MapConnectionMove::MapConnectionMove(MapConnection *connection, int newOffset, unsigned actionId,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Move Map Connection");
+    setText(QCoreApplication::translate("EditCommands", "Move Map Connection"));
 
     this->connection = connection;
     this->oldOffset = connection->offset();
@@ -617,7 +617,7 @@ int MapConnectionMove::id() const {
 
 MapConnectionChangeDirection::MapConnectionChangeDirection(MapConnection *connection, QString newDirection,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Change Map Connection Direction");
+    setText(QCoreApplication::translate("EditCommands", "Change Map Connection Direction"));
 
     this->connection = connection;
 
@@ -663,7 +663,7 @@ int MapConnectionChangeDirection::id() const {
 
 MapConnectionChangeMap::MapConnectionChangeMap(MapConnection *connection, QString newMapName,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Change Map Connection Map");
+    setText(QCoreApplication::translate("EditCommands", "Change Map Connection Map"));
 
     this->connection = connection;
 
@@ -702,7 +702,7 @@ int MapConnectionChangeMap::id() const {
 
 MapConnectionAdd::MapConnectionAdd(Map *map, MapConnection *connection,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Add Map Connection");
+    setText(QCoreApplication::translate("EditCommands", "Add Map Connection"));
 
     this->map = map;
     this->connection = connection;
@@ -750,7 +750,7 @@ int MapConnectionAdd::id() const {
 
 MapConnectionRemove::MapConnectionRemove(Map *map, MapConnection *connection,
     QUndoCommand *parent) : QUndoCommand(parent) {
-    setText("Remove Map Connection");
+    setText(QCoreApplication::translate("EditCommands", "Remove Map Connection"));
 
     this->map = map;
     this->connection = connection;

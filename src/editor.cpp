@@ -325,7 +325,7 @@ void Editor::addNewWildMonGroup(QWidget *window) {
     int stackIndex = stack->currentIndex();
 
     QDialog dialog(window, Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
-    dialog.setWindowTitle("New Wild Encounter Group Label");
+    dialog.setWindowTitle(tr("New Wild Encounter Group Label"));
     dialog.setWindowModality(Qt::NonModal);
 
     QFormLayout form(&dialog);
@@ -334,7 +334,7 @@ void Editor::addNewWildMonGroup(QWidget *window) {
 
     QLineEdit *lineEdit = new QLineEdit();
     lineEdit->setClearButtonEnabled(true);
-    form.addRow(new QLabel("Group Base Label:"), lineEdit);
+    form.addRow(new QLabel(tr("Group Base Label:")), lineEdit);
     lineEdit->setValidator(new IdentifierValidator(lineEdit));
     connect(lineEdit, &QLineEdit::textChanged, [this, &lineEdit, &buttonBox](QString text){
         bool invalid = !this->project->isIdentifierUnique(text);
@@ -345,11 +345,11 @@ void Editor::addNewWildMonGroup(QWidget *window) {
     lineEdit->setText(this->project->toUniqueIdentifier("g" + map->name()));
 
     // Fields [x] copy from existing
-    QLabel *fieldsLabel = new QLabel("Fields:");
+    QLabel *fieldsLabel = new QLabel(tr("Fields:"));
     form.addRow(fieldsLabel);
     QCheckBox *copyCheckbox = new QCheckBox;
     copyCheckbox->setEnabled(stack->count());
-    form.addRow(new QLabel("Copy from current group"), copyCheckbox);
+    form.addRow(new QLabel(tr("Copy from current group")), copyCheckbox);
     QVector<QCheckBox *> fieldCheckboxes;
     for (EncounterField monField : project->wildMonFields) {
         QCheckBox *fieldCheckbox = new QCheckBox;
@@ -441,10 +441,10 @@ void Editor::deleteWildMonGroup() {
     }
 
     QMessageBox msgBox;
-    msgBox.setText("Confirm Delete");
-    msgBox.setInformativeText("Are you sure you want to delete " + labelCombo->currentText() + "?");
+    msgBox.setText(tr("Confirm Delete"));
+    msgBox.setInformativeText(tr("Are you sure you want to delete ") + labelCombo->currentText() + "?");
 
-    QPushButton *deleteButton = msgBox.addButton("Delete", QMessageBox::DestructiveRole);
+    QPushButton *deleteButton = msgBox.addButton(tr("Delete"), QMessageBox::DestructiveRole);
     msgBox.addButton(QMessageBox::Cancel);
     msgBox.setDefaultButton(QMessageBox::Cancel);
     msgBox.exec();
@@ -506,18 +506,18 @@ void Editor::configureEncounterJSON(QWidget *window) {
             spinnerIndex++;
         }
         if (!currentField.groups.empty()) {
-            groupTotalMessage += "Totals: ";
+            groupTotalMessage += tr("Totals: ");
             for (auto keyPair : currentField.groups) {
                 QString key = keyPair.first;
                 groupTotalMessage += QString("%1 (%2),\t").arg(groupTotals[key]).arg(key);
             }
             groupTotalMessage.chop(2);
         } else {
-            groupTotalMessage = QString("Total: %1").arg(QString::number(total));
+            groupTotalMessage = tr("Total: %1").arg(QString::number(total));
         }
         if (total > 0xFF) {
             totalLabel->setTextFormat(Qt::RichText);
-            groupTotalMessage += QString("<font color=\"red\">\tWARNING: value exceeds the limit for a u8 variable.</font>");
+            groupTotalMessage += tr("<font color=\"red\">\tWARNING: value exceeds the limit for a u8 variable.</font>");
         }
         totalLabel->setText(groupTotalMessage);
     };
@@ -525,7 +525,7 @@ void Editor::configureEncounterJSON(QWidget *window) {
     // lambda: Create a new "slot", which is the widget containing a spinner and an index label. 
     //         Add the slot to a list of fieldSlots, which exists to keep track of them for memory management.
     auto createNewSlot = [&fieldSlots, &tempFields, &updateTotal](int index, EncounterField &currentField) {
-        QLabel *indexLabel = new QLabel(QString("Index: %1").arg(QString::number(index)));
+        QLabel *indexLabel = new QLabel(tr("Index: %1").arg(QString::number(index)));
         QSpinBox *chanceSpinner = new QSpinBox;
         int chance = currentField.encounterRates.value(index);
         chanceSpinner->setMinimum(1);
@@ -591,7 +591,7 @@ void Editor::configureEncounterJSON(QWidget *window) {
     };
 
     QDialog dialog(window, Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
-    dialog.setWindowTitle("Configure Wild Encounter Fields");
+    dialog.setWindowTitle(tr("Configure Wild Encounter Fields"));
     dialog.setWindowModality(Qt::NonModal);
 
     enum GridRow {
@@ -643,10 +643,10 @@ void Editor::configureEncounterJSON(QWidget *window) {
     connect(fieldChoices, QOverload<int>::of(&QComboBox::currentIndexChanged), drawSlotWidgets);
     fieldChoices->addItems(getFieldNames());
 
-    QLabel *fieldChoiceLabel = new QLabel("Field");
+    QLabel *fieldChoiceLabel = new QLabel(tr("Field"));
 
     // Button to create new fields in the JSON.
-    QPushButton *addFieldButton = new QPushButton("Add New Field...");
+    QPushButton *addFieldButton = new QPushButton(tr("Add New Field..."));
     connect(addFieldButton, &QPushButton::clicked, [fieldChoices, &tempFields]() {
         QDialog newNameDialog(nullptr, Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
         newNameDialog.setWindowModality(Qt::NonModal);
@@ -659,7 +659,7 @@ void Editor::configureEncounterJSON(QWidget *window) {
 
         QFormLayout newFieldForm(&newNameDialog);
 
-        newFieldForm.addRow("Field Name", newNameEdit);
+        newFieldForm.addRow(tr("Field Name"), newNameEdit);
         newFieldForm.addRow(&newFieldButtonBox);
 
         if (newNameDialog.exec() == QDialog::Accepted) {
@@ -670,7 +670,7 @@ void Editor::configureEncounterJSON(QWidget *window) {
             fieldChoices->setCurrentIndex(fieldChoices->count() - 1);
         }
     });
-    QPushButton *deleteFieldButton = new QPushButton("Delete Field");
+    QPushButton *deleteFieldButton = new QPushButton(tr("Delete Field"));
     connect(deleteFieldButton, &QPushButton::clicked, [drawSlotWidgets, fieldChoices, &tempFields]() {
         if (tempFields.size() < 2) return;// don't delete last
         int index = fieldChoices->currentIndex();
@@ -700,7 +700,7 @@ void Editor::configureEncounterJSON(QWidget *window) {
     });
     // TODO: method for editing groups?
 
-    auto noteLabel = new QLabel(QStringLiteral("Note: This affects all maps, not just the current map."));
+    auto noteLabel = new QLabel(tr("Note: This affects all maps, not just the current map."));
     grid.addWidget(noteLabel, GridRow::NoteLabel, 0, 1, -1, Qt::AlignCenter);
 
     QFrame firstRow;
@@ -1101,12 +1101,12 @@ void Editor::onHoveredMovementPermissionCleared() {
 QString Editor::getMetatileDisplayMessage(uint16_t metatileId) {
     Metatile *metatile = Tileset::getMetatile(metatileId, this->layout->tileset_primary, this->layout->tileset_secondary);
     QString label = Tileset::getMetatileLabel(metatileId, this->layout->tileset_primary, this->layout->tileset_secondary);
-    QString message = QString("Metatile: %1").arg(Metatile::getMetatileIdString(metatileId));
+    QString message = tr("Metatile: %1").arg(Metatile::getMetatileIdString(metatileId));
     if (label.size())
-        message += QString(" \"%1\"").arg(label);
+        message += tr(" \"%1\"").arg(label);
     if (metatile && metatile->behavior() != 0) { // Skip MB_NORMAL
         const QString behaviorStr = this->project->metatileBehaviorMapInverse.value(metatile->behavior(), Util::toHexString(metatile->behavior()));
-        message += QString(", Behavior: %1").arg(behaviorStr);
+        message += tr(", Behavior: %1").arg(behaviorStr);
     }
     return message;
 }
@@ -1251,18 +1251,18 @@ void Editor::setStatusFromMapPos(const QPoint &pos) {
     }
 
     if (this->editMode == EditMode::Metatiles) {
-        this->ui->statusBar->showMessage(QString("X: %1, Y: %2, %3, Scale = %4x")
+        this->ui->statusBar->showMessage(tr("X: %1, Y: %2, %3, Scale = %4x")
                               .arg(pos.x())
                               .arg(pos.y())
                               .arg(getMetatileDisplayMessage(block.metatileId()))
                               .arg(QString::number(zoomLevels[this->scaleIndex], 'g', 2)));
     } else if (this->editMode == EditMode::Collision) {
-        this->ui->statusBar->showMessage(QString("X: %1, Y: %2, %3")
+        this->ui->statusBar->showMessage(tr("X: %1, Y: %2, %3")
                               .arg(pos.x())
                               .arg(pos.y())
                               .arg(this->getMovementPermissionText(block.collision(), block.elevation())));
     } else if (this->editMode == EditMode::Events) {
-        this->ui->statusBar->showMessage(QString("X: %1, Y: %2, Scale = %3x")
+        this->ui->statusBar->showMessage(tr("X: %1, Y: %2, Scale = %3x")
                               .arg(pos.x())
                               .arg(pos.y())
                               .arg(QString::number(zoomLevels[this->scaleIndex], 'g', 2)));
@@ -1272,15 +1272,15 @@ void Editor::setStatusFromMapPos(const QPoint &pos) {
 QString Editor::getMovementPermissionText(uint16_t collision, uint16_t elevation) {
     QString message;
     if (collision != 0) {
-        message = QString("Collision: Impassable (%1), Elevation: %2").arg(collision).arg(elevation);
+        message = tr("Collision: Impassable (%1), Elevation: %2").arg(collision).arg(elevation);
     } else if (elevation == 0) {
-        message = "Collision: Transition between elevations";
+        message = tr("Collision: Transition between elevations");
     } else if (elevation == 15) {
-        message = "Collision: Multi-Level (Bridge)";
+        message = tr("Collision: Multi-Level (Bridge)");
     } else if (elevation == 1) {
-        message = "Collision: Surf";
+        message = tr("Collision: Surf");
     } else {
-        message = QString("Collision: Passable, Elevation: %1").arg(elevation);
+        message = tr("Collision: Passable, Elevation: %1").arg(elevation);
     }
     return message;
 }
@@ -2198,7 +2198,7 @@ void Editor::duplicateSelectedEvents() {
         duplicatedEvents.append(event->duplicate());
     }
     if (!canAddEvents(duplicatedEvents)) {
-        WarningMessage::show(QStringLiteral("Unable to duplicate, the maximum number of events would be exceeded."), ui->graphicsView_Map);
+        WarningMessage::show(tr("Unable to duplicate, the maximum number of events would be exceeded."), ui->graphicsView_Map);
         qDeleteAll(duplicatedEvents);
         return;
     }
@@ -2212,7 +2212,7 @@ Event *Editor::addNewEvent(Event::Type type) {
     Event::Group group = Event::typeToGroup(type);
     int maxEvents = this->project->getMaxEvents(group);
     if (this->map->getNumEvents(group) >= maxEvents) {
-        WarningMessage::show(QString("The maximum number of %1 events (%2) has been reached.").arg(Event::groupToString(group)).arg(maxEvents), ui->graphicsView_Map);
+        WarningMessage::show(tr("The maximum number of %1 events (%2) has been reached.").arg(Event::groupToUiString(group)).arg(maxEvents), ui->graphicsView_Map);
         return nullptr;
     }
 
@@ -2249,20 +2249,20 @@ void Editor::deleteSelectedEvents() {
         } else {
             // If an event with a ID #define is deleted, its ID is also deleted (by the user's project, not Porymap).
             // Warn the user about this and give them a chance to abort.
-            WarningMessage msgBox(QStringLiteral("Deleting this event may also delete the constant listed below. This can stop your project from compiling.\n\n"
+            WarningMessage msgBox(tr("Deleting this event may also delete the constant listed below. This can stop your project from compiling.\n\n"
                                                  "Are you sure you want to delete this event?"),
                                   ui->graphicsView_Map);
             msgBox.setInformativeText(idName);
             msgBox.setIconPixmap(event->getPixmap());
             msgBox.setStandardButtons(QMessageBox::Cancel);
             msgBox.setDefaultButton(QMessageBox::Cancel);
-            msgBox.addButton(QStringLiteral("Delete"), QMessageBox::DestructiveRole);
-            msgBox.setCheckBox(new QCheckBox(QStringLiteral("Don't warn me again")));
+            msgBox.addButton(tr("Delete"), QMessageBox::DestructiveRole);
+            msgBox.setCheckBox(new QCheckBox(tr("Don't warn me again")));
 
             QAbstractButton* deleteAllButton = nullptr;
             if (this->selectedEvents.length() > 1) {
-                deleteAllButton = msgBox.addButton(QStringLiteral("Delete All"), QMessageBox::DestructiveRole);
-                msgBox.addButton(QStringLiteral("Skip"), QMessageBox::NoRole);
+                deleteAllButton = msgBox.addButton(tr("Delete All"), QMessageBox::DestructiveRole);
+                msgBox.addButton(tr("Skip"), QMessageBox::NoRole);
             }
 
             msgBox.exec();

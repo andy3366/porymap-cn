@@ -33,7 +33,7 @@ void RegionMapPropertiesDialog::hideMessages() {
 
 QString RegionMapPropertiesDialog::browse(QString filter) {
     if (!this->project) return QString();
-    QString filepath = FileDialog::getOpenFileName(this, "Select a File", "", filter);
+    QString filepath = FileDialog::getOpenFileName(this, tr("Select a File"), "", filter);
 
     // remove the project root from the filepath
     return filepath.replace(this->project->root + "/", "");
@@ -104,21 +104,21 @@ poryjson::Json RegionMapPropertiesDialog::saveToJson() {
 }
 
 void RegionMapPropertiesDialog::on_browse_tilesetImagePath_clicked() {
-    QString path = browse("Images (*.png *.bmp)");
+    QString path = browse(tr("Images (*.png *.bmp)"));
     if (!path.isEmpty()) {
         ui->config_tilemapImagePath->setText(path);
     }
 }
 
 void RegionMapPropertiesDialog::on_browse_tilemapBinPath_clicked() {
-    QString path = browse("Binary (*.bin *.tilemap *.4bpp *.8bpp)");
+    QString path = browse(tr("Binary (*.bin *.tilemap *.4bpp *.8bpp)"));
     if (!path.isEmpty()) {
         ui->config_tilemapBinPath->setText(path);
     }
 }
 
 void RegionMapPropertiesDialog::on_browse_tilemapPalettePath_clicked() {
-    QString path = browse("Text (*.pal)");
+    QString path = browse(tr("Text (*.pal)"));
     if (!path.isEmpty()) {
         ui->config_tilemapPalettePath->setText(path);
     }
@@ -126,12 +126,12 @@ void RegionMapPropertiesDialog::on_browse_tilemapPalettePath_clicked() {
 
 void RegionMapPropertiesDialog::on_browse_layoutPath_clicked() {
     if (ui->config_layoutFormat->currentIndex() == 0) {
-        QString path = browse("Text File (*.h *.c *.inc *.txt)");
+        QString path = browse(tr("Text File (*.h *.c *.inc *.txt)"));
         if (!path.isEmpty()) {
             ui->config_layoutPath->setText(path);
         }
     } else {
-        QString path = browse("Binary (*.bin)");
+        QString path = browse(tr("Binary (*.bin)"));
         if (!path.isEmpty()) {
             ui->config_layoutPath->setText(path);
         }
@@ -145,7 +145,7 @@ void RegionMapPropertiesDialog::accept() {
     QString alias = ui->config_alias->text();
     if (alias.isEmpty()) {
         valid = false;
-        ui->message_alias->setText("alias cannot be empty");
+        ui->message_alias->setText(tr("alias cannot be empty"));
         ui->message_alias->setVisible(true);
     } else {
         static const QRegularExpression re("[A-Za-z0-9_\\- ]+");
@@ -153,7 +153,7 @@ void RegionMapPropertiesDialog::accept() {
         QRegularExpressionValidator v(re, 0);
         
         if (v.validate(alias, temp) != QValidator::Acceptable) {
-            ui->message_alias->setText("this alias is not an acceptable string");
+            ui->message_alias->setText(tr("this alias is not an acceptable string"));
             ui->message_alias->setVisible(true);
             valid = false;
         }
@@ -172,7 +172,7 @@ void RegionMapPropertiesDialog::accept() {
     if (!acceptableDimensions.contains(tilemapWidth)) {
         // width not valid
         valid = false;
-        ui->message_tilemapWidth->setText("tilemap width not valid, must be one of [16, 32, 64, 128]");
+        ui->message_tilemapWidth->setText(tr("tilemap width not valid, must be one of [16, 32, 64, 128]"));
         ui->message_tilemapWidth->setVisible(true);
     } else {
         ui->message_tilemapWidth->setText("");
@@ -184,7 +184,7 @@ void RegionMapPropertiesDialog::accept() {
             for (int i : acceptableDimensions.value(tilemapWidth))
                 options += QString::number(i) + ", ";
             options.chop(2);
-            ui->message_tilemapHeight->setText("tilemap height not valid, must be one of [" + options + "]");
+            ui->message_tilemapHeight->setText(tr("tilemap height not valid, must be one of [") + options + "]");
             ui->message_tilemapHeight->setVisible(true);
         }
         else { // no issues detected
@@ -199,7 +199,7 @@ void RegionMapPropertiesDialog::accept() {
     int height = ui->config_layoutHeight->value() + ui->config_topOffs->value();
     if (width > tilemapWidth) {
         valid = false;
-        ui->message_layoutWidth->setText("layout map width + left offset cannot be larger than tilemap width");
+        ui->message_layoutWidth->setText(tr("layout map width + left offset cannot be larger than tilemap width"));
         ui->message_layoutWidth->setVisible(true);
     } else {
         ui->message_layoutWidth->setText("");
@@ -207,7 +207,7 @@ void RegionMapPropertiesDialog::accept() {
     }
     if (height > tilemapHeight) {
         valid = false;
-        ui->message_layoutHeight->setText("layout map height + top offset cannot be larger than tilemap height");
+        ui->message_layoutHeight->setText(tr("layout map height + top offset cannot be larger than tilemap height"));
         ui->message_layoutHeight->setVisible(true);
     } else {
         ui->message_layoutHeight->setText("");
@@ -217,7 +217,7 @@ void RegionMapPropertiesDialog::accept() {
     // make sure paths arent empty
     if (ui->config_tilemapImagePath->text().isEmpty()) {
         valid = false;
-        ui->message_tilemapImagePath->setText("this path cannot be empty");
+        ui->message_tilemapImagePath->setText(tr("this path cannot be empty"));
         ui->message_tilemapImagePath->setVisible(true);
     } else {
         ui->message_tilemapImagePath->setText("");
@@ -226,7 +226,7 @@ void RegionMapPropertiesDialog::accept() {
 
     if (ui->config_tilemapBinPath->text().isEmpty()) {
         valid = false;
-        ui->message_tilemapBinPath->setText("this path cannot be empty");
+        ui->message_tilemapBinPath->setText(tr("this path cannot be empty"));
         ui->message_tilemapBinPath->setVisible(true);
     } else {
         ui->message_tilemapBinPath->setText("");
@@ -237,7 +237,7 @@ void RegionMapPropertiesDialog::accept() {
     if (ui->group_layout->isChecked()) {
         if (ui->config_layoutPath->text().isEmpty()) {
         valid = false;
-        ui->message_layoutPath->setText("this path cannot be empty");
+        ui->message_layoutPath->setText(tr("this path cannot be empty"));
         ui->message_layoutPath->setVisible(true);
         } else {
             ui->message_layoutPath->setText("");

@@ -15,7 +15,7 @@ CustomAttributesDialog::CustomAttributesDialog(CustomAttributesTable *table) :
     ui->setupUi(this);
 
     // Type combo box
-    ui->comboBox_Type->addItems({"String", "Number", "Boolean"});
+    ui->comboBox_Type->addItems({tr("String"), tr("Number"), tr("Boolean")});
     ui->comboBox_Type->setEditable(false);
 
     // When the value type is changed, update the value input widget
@@ -54,9 +54,9 @@ bool CustomAttributesDialog::validateName(bool allowEmpty) {
 
     QString errorText;
     if (name.isEmpty()) {
-        if (!allowEmpty) errorText = QString("%1 cannot be empty.").arg(ui->label_Name->text());
+        if (!allowEmpty) errorText = tr("%1 cannot be empty.").arg(ui->label_Name->text());
     } else if (m_table->restrictedKeys().contains(name)) {
-        errorText = QString("The name '%1' is reserved, please choose a different name.").arg(name);
+        errorText = tr("The name '%1' is reserved, please choose a different name.").arg(name);
     }
 
     bool isValid = errorText.isEmpty();
@@ -89,8 +89,8 @@ void CustomAttributesDialog::clickedButton(QAbstractButton *button) {
         const QString key = ui->lineEdit_Name->text();
         if (m_table->keys().contains(key)) {
             // Warn user if key name would overwrite an existing custom attribute
-            const QString msg = QString("Overwrite value for existing attribute '%1'?").arg(key);
-            if (QMessageBox::warning(this, "Warning", msg, QMessageBox::Yes | QMessageBox::Cancel) == QMessageBox::Cancel){
+            const QString msg = tr("Overwrite value for existing attribute '%1'?").arg(key);
+            if (QMessageBox::warning(this, tr("Warning"), msg, QMessageBox::Yes | QMessageBox::Cancel) == QMessageBox::Cancel){
                 return;
             }
         }

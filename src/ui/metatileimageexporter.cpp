@@ -162,7 +162,11 @@ void MetatileImageExporter::populate(const Settings &settings) {
         int layerNum = it.key();
         bool enabled = it.value();
 
-        auto item = new QListWidgetItem(Metatile::getLayerName(layerNum));
+        QString layerName = Metatile::getLayerName(layerNum);
+        if (layerName == "Bottom") layerName = tr("Bottom");
+        else if (layerName == "Middle") layerName = tr("Middle");
+        else if (layerName == "Top") layerName = tr("Top");
+        auto item = new QListWidgetItem(layerName);
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsDragEnabled | Qt::ItemIsUserCheckable | Qt::ItemNeverHasChildren);
         item->setCheckState(enabled ? Qt::Checked : Qt::Unchecked);
         item->setData(Qt::UserRole, layerNum); // Save the original index to identify the layer
@@ -192,7 +196,7 @@ bool MetatileImageExporter::saveImage(QString filepath) {
     tryUpdatePreview();
     if (filepath.isEmpty()) {
         QString defaultFilepath = QString("%1/%2").arg(FileDialog::getDirectory()).arg(getDefaultFileName());
-        filepath = FileDialog::getSaveFileName(this, windowTitle(), defaultFilepath, QStringLiteral("Image Files (*.png *.jpg *.bmp)"));
+        filepath = FileDialog::getSaveFileName(this, windowTitle(), defaultFilepath, tr("Image Files (*.png *.jpg *.bmp)"));
         if (filepath.isEmpty()) {
             return false;
         }

@@ -73,12 +73,12 @@ void MonTabWidget::paste(int index) {
 void MonTabWidget::actionCopyTab(int index) {
     QMenu contextMenu(this);
 
-    QAction *actionCopy = new QAction("Copy", &contextMenu);
+    QAction *actionCopy = new QAction(tr("Copy"), &contextMenu);
     connect(actionCopy, &QAction::triggered, [=]() { copy(index); });
     contextMenu.addAction(actionCopy);
 
     if (encounterClipboard.active) {
-        QAction *actionPaste = new QAction("Paste", &contextMenu);
+        QAction *actionPaste = new QAction(tr("Paste"), &contextMenu);
         connect(actionPaste, &QAction::triggered, [=]() { paste(index); });
         contextMenu.addAction(actionPaste);
     }

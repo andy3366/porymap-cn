@@ -5,8 +5,6 @@
 #include "utility.h"
 #include "message.h"
 
-static const QString baseWindowTitle = QString("Wild Pokémon Summary Charts");
-
 static const QList<QPair<QString, QChart::ChartTheme>> themes = {
     {"Light",         QChart::ChartThemeLight},
     {"Dark",          QChart::ChartThemeDark},
@@ -77,7 +75,7 @@ void WildMonChart::clearTableData() {
     this->groupedLevelRanges.clear();
     this->speciesToGroupedData.clear();
     this->speciesToColor.clear();
-    setWindowTitle(baseWindowTitle);
+    setWindowTitle(tr("Wild Pokémon Summary Charts"));
 
     const QSignalBlocker blocker1(ui->comboBox_Species);
     const QSignalBlocker blocker2(ui->comboBox_Group);
@@ -93,7 +91,7 @@ void WildMonChart::readTable() {
     if (!this->table)
         return;
 
-    setWindowTitle(QString("%1 - %2").arg(baseWindowTitle).arg(this->table->encounterField().name));
+    setWindowTitle(tr("%1 - %2").arg(tr("Wild Pokémon Summary Charts")).arg(this->table->encounterField().name));
 
     // Read data about encounter groups, e.g. for "fishing_mons" we want to know table indexes 2-4 belong to "good_rod"
     for (auto groupPair : this->table->encounterField().groups) {
@@ -297,7 +295,7 @@ QBarSet* WildMonChart::createLevelDistributionBarSet(const QString &species, con
 
     // Show data when hovering over a bar set. This covers some shortfalls in our ability to control the chart design.
     connect(set, &QBarSet::hovered, [=] (bool on, int i) {
-        QString text = on ? QString("%1 Lv%2 (%3%)")
+        QString text = on ? tr("%1 Lv%2 (%3%)")
                             .arg(individual ? "" : set->label())
                             .arg(QString::number(i + levelRange.min))
                             .arg(set->at(i))
@@ -434,23 +432,23 @@ void WildMonChart::limitChartAnimation() {
 }
 
 void WildMonChart::showHelpDialog() {
-    static const QString text = "This window provides some visualizations of the data in your current Wild Pokémon tab";
+    static const QString text = tr("This window provides some visualizations of the data in your current Wild Pokémon tab");
 
     // Describe the Species Distribution tab
     static const QString speciesTabInfo =
-       "The <b>Species Distribution</b> tab shows the cumulative encounter chance for each species "
+       tr("The <b>Species Distribution</b> tab shows the cumulative encounter chance for each species "
        "in the table. In other words, it answers the question \"What is the likelihood of encountering "
-       "each species in a single encounter?\"";
+       "each species in a single encounter?\"");
 
     // Describe the Level Distribution tab
     static const QString levelTabInfo =
-       "The <b>Level Distribution</b> tab shows the chance of encountering each species at a particular level. "
+       tr("The <b>Level Distribution</b> tab shows the chance of encountering each species at a particular level. "
        "In the top left under <b>Group</b> you can select which encounter group to show data for. "
        "In the top right you can enable <b>Individual Mode</b>. When enabled data will be shown for only the selected species."
        "<br><br>"
        "In other words, while <b>Individual Mode</b> is checked the chart is answering the question \"If a species x "
        "is encountered, what is the likelihood that it will be level y\", and while <b>Individual Mode</b> is not checked, "
-       "it answers the question \"For a single encounter, what is the likelihood of encountering a species x at level y.\"";
+       "it answers the question \"For a single encounter, what is the likelihood of encountering a species x at level y.\"");
 
     QString informativeText;
     if (ui->tabWidget->currentWidget() == ui->tabSpecies) {

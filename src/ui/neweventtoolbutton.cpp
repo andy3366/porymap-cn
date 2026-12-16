@@ -21,7 +21,7 @@ void NewEventToolButton::addEventType(Event::Type type) {
     if (this->typeToAction.contains(type))
         return;
 
-    auto action = new QAction(QStringLiteral("New ") + Event::typeToString(type), this);
+    auto action = new QAction(tr("New ") + Event::typeToString(type), this);
     action->setIcon(QIcon(QStringLiteral(":/icons/add.ico")));
     connect(action, &QAction::triggered, [this, type] {
         this->selectedEventType = type;

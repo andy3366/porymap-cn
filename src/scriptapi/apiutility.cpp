@@ -4,6 +4,7 @@
 #include "ui_mainwindow.h"
 #include "scripting.h"
 #include "config.h"
+#include <QCoreApplication>
 
 ScriptUtility::~ScriptUtility() {
     if (window && window->ui && window->ui->menuTools) {
@@ -27,7 +28,7 @@ bool ScriptUtility::registerAction(QString functionName, QString actionName, QSt
     }
 
     if (this->registeredActions.size() == 0) {
-        QAction *section = window->ui->menuTools->addSection("Custom Actions");
+        QAction *section = window->ui->menuTools->addSection(QCoreApplication::translate("ScriptUtility", "Custom Actions"));
         this->registeredActions.append(section);
     }
 

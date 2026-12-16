@@ -101,7 +101,7 @@ void TilesetEditor::updateLayout(Layout *layout) {
 
 void TilesetEditor::updateTilesets(QString primaryTilesetLabel, QString secondaryTilesetLabel) {
     if (this->hasUnsavedChanges) {
-        auto result = SaveChangesMessage::show(QStringLiteral("Tileset"), false, this);
+        auto result = SaveChangesMessage::show(tr("Tileset"), false, this);
         if (result == QMessageBox::Yes) {
             this->save();
         }
@@ -172,9 +172,9 @@ void TilesetEditor::initAttributesUi() {
 
     // Layer Type
     if (!projectConfig.tripleLayerMetatilesEnabled) {
-        this->ui->comboBox_LayerType->addItem("Normal - Middle/Top",     Metatile::LayerType::Normal);
-        this->ui->comboBox_LayerType->addItem("Covered - Bottom/Middle", Metatile::LayerType::Covered);
-        this->ui->comboBox_LayerType->addItem("Split - Bottom/Top",      Metatile::LayerType::Split);
+        this->ui->comboBox_LayerType->addItem(tr("Normal - Middle/Top"),     Metatile::LayerType::Normal);
+        this->ui->comboBox_LayerType->addItem(tr("Covered - Bottom/Middle"), Metatile::LayerType::Covered);
+        this->ui->comboBox_LayerType->addItem(tr("Split - Bottom/Top"),      Metatile::LayerType::Split);
         this->ui->comboBox_LayerType->setEditable(false);
         this->ui->comboBox_LayerType->setMinimumContentsLength(0);
         if (!projectConfig.metatileLayerTypeMask) {
@@ -186,7 +186,7 @@ void TilesetEditor::initAttributesUi() {
         }
     } else {
         this->ui->frame_LayerType->setVisible(false);
-        this->ui->label_BottomTop->setText("Bottom/Middle/Top");
+        this->ui->label_BottomTop->setText(tr("Bottom/Middle/Top"));
     }
 
     // Raw attributes value
@@ -355,11 +355,11 @@ void TilesetEditor::initExtraShortcuts() {
 
     auto *shortcut_xFlip = new Shortcut(QKeySequence(), ui->checkBox_xFlip, SLOT(toggle()));
     shortcut_xFlip->setObjectName("shortcut_xFlip");
-    shortcut_xFlip->setWhatsThis("X Flip");
+    shortcut_xFlip->setWhatsThis(tr("X Flip"));
 
     auto *shortcut_yFlip = new Shortcut(QKeySequence(), ui->checkBox_yFlip, SLOT(toggle()));
     shortcut_yFlip->setObjectName("shortcut_yFlip");
-    shortcut_yFlip->setWhatsThis("Y Flip");
+    shortcut_yFlip->setWhatsThis(tr("Y Flip"));
 }
 
 QObjectList TilesetEditor::shortcutableObjects() const {
@@ -472,9 +472,9 @@ void TilesetEditor::updateMetatileStatus() {
 
 void TilesetEditor::showMetatileStatus(uint16_t metatileId) {
     QString label = Tileset::getMetatileLabel(metatileId, this->primaryTileset, this->secondaryTileset);
-    QString message = QString("Metatile: %1").arg(Metatile::getMetatileIdString(metatileId));
+    QString message = tr("Metatile: %1").arg(Metatile::getMetatileIdString(metatileId));
     if (label.size() != 0) {
-        message += QString(" \"%1\"").arg(label);
+        message += tr(" \"%1\"").arg(label);
     }
     this->ui->statusbar->showMessage(message);
 }
@@ -515,16 +515,16 @@ void TilesetEditor::updateLayerTileStatus() {
 }
 
 void TilesetEditor::showTileStatus(const Tile &tile) {
-    this->ui->statusbar->showMessage(QString("Tile: %1, Palette: %2%3%4")
+    this->ui->statusbar->showMessage(tr("Tile: %1, Palette: %2%3%4")
                                         .arg(Util::toHexString(tile.tileId, 3))
                                         .arg(QString::number(tile.palette))
-                                        .arg(tile.xflip ? ", X-flipped" : "")
-                                        .arg(tile.yflip ? ", Y-flipped" : "")
+                                        .arg(tile.xflip ? tr(", X-flipped") : "")
+                                        .arg(tile.yflip ? tr(", Y-flipped") : "")
                                     );
 }
 
 void TilesetEditor::showTileStatus(uint16_t tileId) {
-    this->ui->statusbar->showMessage(QString("Tile: %1").arg(Util::toHexString(tileId, 3)));
+    this->ui->statusbar->showMessage(tr("Tile: %1").arg(Util::toHexString(tileId, 3)));
 }
 
 void TilesetEditor::onHoveredTileCleared() {
@@ -746,8 +746,8 @@ bool TilesetEditor::save() {
     if (this->paletteEditor) {
         this->paletteEditor->setTilesets(this->primaryTileset, this->secondaryTileset);
     }
-    this->ui->statusbar->showMessage(success ? QStringLiteral("Saved primary and secondary Tilesets!")
-                                             : QStringLiteral("Failed to save tilesets! See log for details."), 5000);
+    this->ui->statusbar->showMessage(success ? tr("Saved primary and secondary Tilesets!")
+                                             : tr("Failed to save tilesets! See log for details."), 5000);
     if (success) {
         this->hasUnsavedChanges = false;
     }
@@ -757,10 +757,10 @@ bool TilesetEditor::save() {
 
 void TilesetEditor::importTilesetTiles(Tileset *tileset) {
     bool primary = !tileset->is_secondary;
-    QString descriptor = primary ? "primary" : "secondary";
-    QString descriptorCaps = primary ? "Primary" : "Secondary";
+    QString descriptor = primary ? tr("primary") : tr("secondary");
+    QString descriptorCaps = primary ? tr("Primary") : tr("Secondary");
 
-    QString filepath = FileDialog::getOpenFileName(this, QString("Import %1 Tileset Tiles Image").arg(descriptorCaps), "", "Image Files (*.png *.bmp *.jpg *.dib)");
+    QString filepath = FileDialog::getOpenFileName(this, tr("Import %1 Tileset Tiles Image").arg(descriptorCaps), "", tr("Image Files (*.png *.bmp *.jpg *.dib)"));
     if (filepath.isEmpty()) {
         return;
     }
@@ -778,8 +778,8 @@ void TilesetEditor::importTilesetTiles(Tileset *tileset) {
         logError(QString("Failed to open image file: '%1'").arg(filepath));
     }
     if (image.width() == 0 || image.height() == 0 || image.width() % Tile::pixelWidth() != 0 || image.height() % Tile::pixelHeight() != 0) {
-        ErrorMessage::show(QStringLiteral("Failed to import tiles."),
-                           QString("The image dimensions (%1x%2) are invalid. The dimensions must be a multiple of %3x%4 pixels.")
+        ErrorMessage::show(tr("Failed to import tiles."),
+                           tr("The image dimensions (%1x%2) are invalid. The dimensions must be a multiple of %3x%4 pixels.")
                                   .arg(image.width())
                                   .arg(image.height())
                                   .arg(Tile::pixelWidth())
@@ -794,8 +794,8 @@ void TilesetEditor::importTilesetTiles(Tileset *tileset) {
     int totalTiles = numTilesHigh * numTilesWide;
     int maxAllowedTiles = primary ? Project::getNumTilesPrimary() : Project::getNumTilesSecondary();
     if (totalTiles > maxAllowedTiles) {
-        ErrorMessage::show(QStringLiteral("Failed to import tiles."),
-                           QString("The maximum number of tiles allowed in the %1 tileset is %2, but the provided image contains %3 total tiles.")
+        ErrorMessage::show(tr("Failed to import tiles."),
+                           tr("The maximum number of tiles allowed in the %1 tileset is %2, but the provided image contains %3 total tiles.")
                                   .arg(descriptor)
                                   .arg(maxAllowedTiles)
                                   .arg(totalTiles),
@@ -805,14 +805,14 @@ void TilesetEditor::importTilesetTiles(Tileset *tileset) {
 
     // Ask user to provide a palette for the un-indexed image.
     if (image.colorCount() == 0) {
-        auto msgBox = new QuestionMessage(QStringLiteral("Select a palette file for this image?"), this);
+        auto msgBox = new QuestionMessage(tr("Select a palette file for this image?"), this);
         msgBox->setAttribute(Qt::WA_DeleteOnClose);
-        msgBox->setInformativeText(QStringLiteral("The provided image is not indexed. "
+        msgBox->setInformativeText(tr("The provided image is not indexed. "
                                                   "An indexed image will be generated using the provided image and palette."));
         if (msgBox->exec() != QMessageBox::Yes)
             return;
 
-        QString filepath = FileDialog::getOpenFileName(this, "Select Palette for Tiles Image", "", "Palette Files (*.pal *.act *tpl *gpl)");
+        QString filepath = FileDialog::getOpenFileName(this, tr("Select Palette for Tiles Image"), "", tr("Palette Files (*.pal *.act *tpl *gpl)"));
         if (filepath.isEmpty()) {
             return;
         }
@@ -820,7 +820,7 @@ void TilesetEditor::importTilesetTiles(Tileset *tileset) {
         bool error = false;
         QList<QRgb> palette = PaletteUtil::parse(filepath, &error);
         if (error) {
-            RecentErrorMessage::show(QStringLiteral("Failed to import palette."), this);
+            RecentErrorMessage::show(tr("Failed to import palette."), this);
             return;
         }
 
@@ -829,7 +829,7 @@ void TilesetEditor::importTilesetTiles(Tileset *tileset) {
     }
 
     if (!tileset->loadTilesImage(&image)) {
-        RecentErrorMessage::show(QStringLiteral("Failed to import tiles."), this);
+        RecentErrorMessage::show(tr("Failed to import tiles."), this);
         return;
     }
     this->refresh();
@@ -844,7 +844,7 @@ void TilesetEditor::closeEvent(QCloseEvent *event)
     setFocus();
 
     if (this->hasUnsavedChanges) {
-        auto result = SaveChangesMessage::show(QStringLiteral("Tileset"), this);
+        auto result = SaveChangesMessage::show(tr("Tileset"), this);
         if (result == QMessageBox::Yes) {
             if (this->save()) {
                 event->accept();
@@ -874,7 +874,7 @@ void TilesetEditor::closeEvent(QCloseEvent *event)
 void TilesetEditor::on_actionChange_Metatiles_Count_triggered()
 {
     QDialog dialog(this, Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
-    dialog.setWindowTitle("Change Number of Metatiles");
+    dialog.setWindowTitle(tr("Change Number of Metatiles"));
     dialog.setWindowModality(Qt::WindowModal);
 
     QFormLayout form(&dialog);
@@ -887,8 +887,8 @@ void TilesetEditor::on_actionChange_Metatiles_Count_triggered()
     secondarySpinBox->setMaximum(Project::getNumMetatilesSecondary());
     primarySpinBox->setValue(this->primaryTileset->numMetatiles());
     secondarySpinBox->setValue(this->secondaryTileset->numMetatiles());
-    form.addRow(new QLabel("Primary Tileset"), primarySpinBox);
-    form.addRow(new QLabel("Secondary Tileset"), secondarySpinBox);
+    form.addRow(new QLabel(tr("Primary Tileset")), primarySpinBox);
+    form.addRow(new QLabel(tr("Secondary Tileset")), secondarySpinBox);
 
     QDialogButtonBox buttonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
     connect(&buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
@@ -1054,7 +1054,7 @@ void TilesetEditor::pasteMetatile(const Metatile &toPaste, QString newLabel) {
 void TilesetEditor::exportTilesImage(Tileset *tileset) {
     bool primary = !tileset->is_secondary;
     QString defaultFilepath = QString("%1/%2_Tiles_Pal%3.png").arg(FileDialog::getDirectory()).arg(tileset->name).arg(this->paletteId());
-    QString filepath = FileDialog::getSaveFileName(this, QString("Export %1 Tiles Image").arg(primary ? "Primary" : "Secondary"), defaultFilepath, "Image Files (*.png)");
+    QString filepath = FileDialog::getSaveFileName(this, tr("Export %1 Tiles Image").arg(primary ? tr("Primary") : tr("Secondary")), defaultFilepath, tr("Image Files (*.png)"));
     if (!filepath.isEmpty()) {
         QImage image = primary ? this->tileSelector->buildPrimaryTilesIndexedImage() : this->tileSelector->buildSecondaryTilesIndexedImage();
         exportIndexed4BPPPng(image, filepath);
@@ -1072,7 +1072,7 @@ void TilesetEditor::exportMetatilesImage() {
 }
 
 void TilesetEditor::exportPorytilesLayerImages(Tileset *tileset) {
-    QString dir = FileDialog::getExistingDirectory(this, QStringLiteral("Choose Folder to Export Images"));
+    QString dir = FileDialog::getExistingDirectory(this, tr("Choose Folder to Export Images"));
     if (dir.isEmpty()) {
         return;
     }
@@ -1098,7 +1098,7 @@ void TilesetEditor::exportPorytilesLayerImages(Tileset *tileset) {
     }
 
     if (!pathCollisions.isEmpty()) {
-        QString message = QString("The following files will be overwritten, are you sure you want to export?\n\n%1").arg(pathCollisions.join("\n"));
+        QString message = tr("The following files will be overwritten, are you sure you want to export?\n\n%1").arg(pathCollisions.join("\n"));
         auto reply = QuestionMessage::show(message, this);
         if (reply != QMessageBox::Yes) {
             return;
@@ -1115,9 +1115,9 @@ void TilesetEditor::exportPorytilesLayerImages(Tileset *tileset) {
 
 void TilesetEditor::importAdvanceMapMetatiles(Tileset *tileset) {
     bool primary = !tileset->is_secondary;
-    QString descriptorCaps = primary ? "Primary" : "Secondary";
+    QString descriptorCaps = primary ? tr("Primary") : tr("Secondary");
 
-    QString filepath = FileDialog::getOpenFileName(this, QString("Import %1 Tileset Metatiles from Advance Map 1.92").arg(descriptorCaps), "", "Advance Map 1.92 Metatile Files (*.bvd)");
+    QString filepath = FileDialog::getOpenFileName(this, tr("Import %1 Tileset Metatiles from Advance Map 1.92").arg(descriptorCaps), "", tr("Advance Map 1.92 Metatile Files (*.bvd)"));
     if (filepath.isEmpty()) {
         return;
     }
@@ -1125,7 +1125,7 @@ void TilesetEditor::importAdvanceMapMetatiles(Tileset *tileset) {
     bool error = false;
     QList<Metatile*> metatiles = AdvanceMapParser::parseMetatiles(filepath, &error, primary);
     if (error) {
-        RecentErrorMessage::show(QStringLiteral("Failed to import metatiles from Advance Map 1.92 .bvd file."), this);
+        RecentErrorMessage::show(tr("Failed to import metatiles from Advance Map 1.92 .bvd file."), this);
         qDeleteAll(metatiles);
         return;
     }
@@ -1274,7 +1274,7 @@ void TilesetEditor::on_copyButton_MetatileLabel_clicked() {
     if (tileset)
         label.prepend(tileset->getMetatileLabelPrefix());
     QGuiApplication::clipboard()->setText(label);
-    QToolTip::showText(this->ui->copyButton_MetatileLabel->mapToGlobal(QPoint(0, 0)), "Copied!");
+    QToolTip::showText(this->ui->copyButton_MetatileLabel->mapToGlobal(QPoint(0, 0)), tr("Copied!"));
 }
 
 void TilesetEditor::on_horizontalSlider_MetatilesZoom_valueChanged(int value) {
@@ -1384,7 +1384,7 @@ void TilesetEditor::applyMetatileSwapsToLayouts() {
     progress.setValue(progress.minimum());
 
     for (const auto &swapPair : this->metatileIdSwaps) {
-        progress.setLabelText(QString("Swapping metatiles %1 and %2 in map layouts...")
+        progress.setLabelText(tr("Swapping metatiles %1 and %2 in map layouts...")
                                         .arg(Metatile::getMetatileIdString(swapPair.first))
                                         .arg(Metatile::getMetatileIdString(swapPair.second)));
         applyMetatileSwapToLayouts(swapPair.first, swapPair.second);

@@ -6,6 +6,7 @@
 #include "utility.h"
 #include "metatile.h"
 #include "regex.h"
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFormLayout>
@@ -1173,16 +1174,16 @@ void ProjectConfig::init() {
         logInfo(QString("Auto-detected base_game_version as '%1'").arg(getBaseGameVersionString(version)));
     } else {
         QDialog dialog(nullptr, Qt::WindowTitleHint);
-        dialog.setWindowTitle("Project Configuration");
+        dialog.setWindowTitle(QCoreApplication::translate("ProjectConfig", "Project Configuration"));
         dialog.setWindowModality(Qt::NonModal);
 
         QFormLayout form(&dialog);
 
         QComboBox *baseGameVersionComboBox = new QComboBox();
-        baseGameVersionComboBox->addItem("pokeruby", BaseGameVersion::pokeruby);
-        baseGameVersionComboBox->addItem("pokefirered", BaseGameVersion::pokefirered);
-        baseGameVersionComboBox->addItem("pokeemerald", BaseGameVersion::pokeemerald);
-        form.addRow(new QLabel("Game Version"), baseGameVersionComboBox);
+        baseGameVersionComboBox->addItem(QCoreApplication::translate("ProjectConfig", "pokeruby"), BaseGameVersion::pokeruby);
+        baseGameVersionComboBox->addItem(QCoreApplication::translate("ProjectConfig", "pokefirered"), BaseGameVersion::pokefirered);
+        baseGameVersionComboBox->addItem(QCoreApplication::translate("ProjectConfig", "pokeemerald"), BaseGameVersion::pokeemerald);
+        form.addRow(new QLabel(QCoreApplication::translate("ProjectConfig", "Game Version")), baseGameVersionComboBox);
 
         // TODO: Add an 'Advanced' button to open the project settings window (with some settings disabled)
 

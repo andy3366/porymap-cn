@@ -71,7 +71,7 @@ void PorymapLoadingScreen::showMessage(const QString &text) {
 
 // Displays the message 'Loading text...'
 void PorymapLoadingScreen::showLoadingMessage(const QString &text) {
-    showMessage(QStringLiteral("Loading "), text);
+    showMessage(tr("Loading "), text);
 }
 
 void PorymapLoadingScreen::updateFrame() {

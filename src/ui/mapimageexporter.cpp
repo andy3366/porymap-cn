@@ -12,11 +12,11 @@ QString MapImageExporter::getTitle(ImageExporterMode mode) {
     switch (mode)
     {
         case ImageExporterMode::Normal:
-            return QString("Export %1 Image").arg(m_map ? "Map" : "Layout");
+            return tr("Export %1 Image").arg(m_map ? tr("Map") : tr("Layout"));
         case ImageExporterMode::Stitch:
-            return QStringLiteral("Export Map Stitch Image");
+            return tr("Export Map Stitch Image");
         case ImageExporterMode::Timelapse:
-            return QString("Export %1 Timelapse Image").arg(m_map ? "Map" : "Layout");
+            return tr("Export %1 Timelapse Image").arg(m_map ? tr("Map") : tr("Layout"));
     }
     return "";
 }
@@ -25,11 +25,11 @@ QString MapImageExporter::getDescription(ImageExporterMode mode) {
     switch (mode)
     {
         case ImageExporterMode::Normal:
-            return QString("Exports an image of the selected %1.").arg(m_map ? "Map" : "Layout");
+            return tr("Exports an image of the selected %1.").arg(m_map ? tr("Map") : tr("Layout"));
         case ImageExporterMode::Stitch:
-            return "Exports a combined image of all the maps connected to the selected map.";
+            return tr("Exports a combined image of all the maps connected to the selected map.");
         case ImageExporterMode::Timelapse:
-            return QString("Exports a GIF of the edit history for the selected %1.").arg(m_map ? "Map" : "Layout");
+            return tr("Exports a GIF of the edit history for the selected %1.").arg(m_map ? tr("Map") : tr("Layout"));
     }
     return "";
 }
@@ -102,11 +102,11 @@ void MapImageExporter::setModeSpecificUi() {
     if (m_map) {
         ui->comboBox_MapSelection->addItems(m_project->mapNames());
         ui->comboBox_MapSelection->setTextItem(m_map->name());
-        ui->label_MapSelection->setText(m_mode == ImageExporterMode::Stitch ? QStringLiteral("Starting Map") : QStringLiteral("Map"));
+        ui->label_MapSelection->setText(m_mode == ImageExporterMode::Stitch ? tr("Starting Map") : tr("Map"));
     } else if (m_layout) {
         ui->comboBox_MapSelection->addItems(m_project->layoutIds());
         ui->comboBox_MapSelection->setTextItem(m_layout->id);
-        ui->label_MapSelection->setText(QStringLiteral("Layout"));
+        ui->label_MapSelection->setText(tr("Layout"));
     }
 
     if (m_mode == ImageExporterMode::Timelapse) {
@@ -214,7 +214,7 @@ void MapImageExporter::saveImage() {
             .arg(FileDialog::getDirectory())
             .arg(defaultFilename)
             .arg(m_mode == ImageExporterMode::Timelapse ? "gif" : "png");
-    QString filter = m_mode == ImageExporterMode::Timelapse ? "Image Files (*.gif)" : "Image Files (*.png *.jpg *.bmp)";
+    QString filter = m_mode == ImageExporterMode::Timelapse ? tr("Image Files (*.gif)") : tr("Image Files (*.png *.jpg *.bmp)");
     QString filepath = FileDialog::getSaveFileName(this, windowTitle(), defaultFilepath, filter);
     if (!filepath.isEmpty()) {
         switch (m_mode) {
@@ -316,20 +316,20 @@ QGifImage* MapImageExporter::createTimelapseGifImage(QProgressDialog *progress) 
     steps.append({
         .historyStack = &m_layout->editHistory,
         .initialStackIndex = m_layout->editHistory.index(),
-        .name = "layout",
+        .name = tr("layout"),
     });
     if (m_map) {
         steps.append({
             .historyStack = m_map->editHistory(),
             .initialStackIndex = m_map->editHistory()->index(),
-            .name = "map",
+            .name = tr("map"),
         });
     }
 
     // Rewind the edit histories and get the maximum map size for the gif's canvas.
     QSize canvasSize = QSize(0,0);
     for (const auto &step : steps) {
-        progress->setLabelText(QString("Rewinding %1 edit history...").arg(step.name));
+        progress->setLabelText(tr("Rewinding %1 edit history...").arg(step.name));
         progress->setMinimum(0);
         progress->setMaximum(step.initialStackIndex);
         progress->setValue(progress->minimum());
@@ -358,7 +358,7 @@ QGifImage* MapImageExporter::createTimelapseGifImage(QProgressDialog *progress) 
 
         // Progress is represented by the number of commands we need to redo to finish the timelapse,
         // which can be different than the number of image frames we need to create.
-        progress->setLabelText(QString("Building %1 timelapse...").arg(step.name));
+        progress->setLabelText(tr("Building %1 timelapse...").arg(step.name));
         progress->setMinimum(step.historyStack->index());
         progress->setMaximum(step.initialStackIndex - step.historyStack->index());
         progress->setValue(progress->minimum());
@@ -387,7 +387,7 @@ QGifImage* MapImageExporter::createTimelapseGifImage(QProgressDialog *progress) 
     for (const auto &step : steps) {
         if (step.historyStack->index() >= step.initialStackIndex)
             continue;
-        progress->setLabelText(QString("Restoring %1 edit history...").arg(step.name));
+        progress->setLabelText(tr("Restoring %1 edit history...").arg(step.name));
         progress->setMinimum(0);
         progress->setMaximum(step.initialStackIndex);
         progress->setValue(step.historyStack->index());
@@ -418,7 +418,7 @@ QImage MapImageExporter::getStitchedImage(QProgressDialog *progress) {
     QList<StitchedMap> unvisited;
     unvisited.append(StitchedMap{0, 0, m_map});
 
-    progress->setLabelText("Gathering stitched maps...");
+    progress->setLabelText(tr("Gathering stitched maps..."));
     while (!unvisited.isEmpty()) {
         if (progress->wasCanceled()) {
             return QImage();
@@ -466,7 +466,7 @@ QImage MapImageExporter::getStitchedImage(QProgressDialog *progress) {
     //        player isn't actually able to get close enough to this transition to see it).
     //       Perhaps some future export setting could limit the border rendering to the visibility range from walkable areas.
     if (m_settings.showBorder) {
-        progress->setLabelText("Drawing borders...");
+        progress->setLabelText(tr("Drawing borders..."));
         progress->setValue(0);
         numDrawn = 0;
         for (const StitchedMap &map : stitchedMaps) {
@@ -482,7 +482,7 @@ QImage MapImageExporter::getStitchedImage(QProgressDialog *progress) {
     }
 
     // Draw the layout and collision images.
-    progress->setLabelText("Drawing maps...");
+    progress->setLabelText(tr("Drawing maps..."));
     progress->setValue(0);
     numDrawn = 0;
     for (const StitchedMap &map : stitchedMaps) {
@@ -502,7 +502,7 @@ QImage MapImageExporter::getStitchedImage(QProgressDialog *progress) {
     // near or outside the map's edge, so we draw them after all the maps.
     // Nothing should be on top of the grid, so it's drawn last.
     if (m_settings.showGrid || eventsEnabled()) {
-        progress->setLabelText("Drawing map decorations...");
+        progress->setLabelText(tr("Drawing map decorations..."));
         progress->setValue(0);
         numDrawn = 0;
         for (const StitchedMap &map : stitchedMaps) {
@@ -525,7 +525,7 @@ void MapImageExporter::updatePreview(bool forceUpdate) {
     if (m_settings.disablePreviewUpdates && !forceUpdate)
         return;
 
-    QProgressDialog progress("", "Cancel", 0, 1, this);
+    QProgressDialog progress("", tr("Cancel"), 0, 1, this);
     progress.setAutoClose(true);
     progress.setWindowModality(Qt::WindowModal);
     progress.setModal(true);

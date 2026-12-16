@@ -1,5 +1,6 @@
 #if __has_include(<QQmlEngine>)
 #include <QQmlEngine>
+#include <QCoreApplication>
 
 #include "scripting.h"
 #include "log.h"
@@ -70,8 +71,8 @@ void Scripting::loadModules(const QStringList &moduleFiles) {
         }
         if (validPath.isEmpty() || tryErrorJS(module)) {
             QMessageBox messageBox(this->mainWindow);
-            messageBox.setText("Failed to load script");
-            messageBox.setInformativeText(QString("An error occurred while loading custom script file '%1'").arg(filepath));
+            messageBox.setText(QCoreApplication::translate("Scripting", "Failed to load script"));
+            messageBox.setInformativeText(QCoreApplication::translate("Scripting", "An error occurred while loading custom script file '%1'").arg(filepath));
             messageBox.setDetailedText(getMostRecentError());
             messageBox.setIcon(QMessageBox::Warning);
             messageBox.addButton(QMessageBox::Ok);
@@ -188,7 +189,7 @@ void Scripting::invokeAction(int actionIndex) {
     if (!foundFunction) {
         logError(QString("Unknown custom script function '%1'").arg(functionName));
         QMessageBox messageBox(instance->mainWindow);
-        messageBox.setText("Failed to run custom action");
+        messageBox.setText(QCoreApplication::translate("Scripting", "Failed to run custom action"));
         messageBox.setInformativeText(getMostRecentError());
         messageBox.setIcon(QMessageBox::Warning);
         messageBox.addButton(QMessageBox::Ok);

@@ -7,6 +7,7 @@
 #include "log.h"
 #include "project.h"
 
+#include <QCoreApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
@@ -100,9 +101,9 @@ void Prefab::savePrefabs() {
     if (!prefabsFile.open(QIODevice::WriteOnly)) {
         logError(QString("Error: Could not open %1 for writing").arg(filepath));
         QMessageBox messageBox;
-        messageBox.setText("Failed to save prefabs file!");
-        messageBox.setInformativeText(QString("Could not open \"%1\" for writing").arg(filepath));
-        messageBox.setDetailedText("Any created prefabs will not be available next time Porymap is opened. Please fix your prefabs_filepath in the Porymap project config file.");
+        messageBox.setText(QCoreApplication::translate("Prefab", "Failed to save prefabs file!"));
+        messageBox.setInformativeText(QCoreApplication::translate("Prefab", "Could not open \"%1\" for writing").arg(filepath));
+        messageBox.setDetailedText(QCoreApplication::translate("Prefab", "Any created prefabs will not be available next time Porymap is opened. Please fix your prefabs_filepath in the Porymap project config file."));
         messageBox.setIcon(QMessageBox::Warning);
         messageBox.exec();
         return;
@@ -222,7 +223,7 @@ void Prefab::updatePrefabUi(QPointer<Layout> layout) {
         QObject::connect(frame->ui->graphicsView_Prefab, &ClickableGraphicsView::clicked, [this, item, frame](QMouseEvent *event){
             if (this->selector) {
                 this->selector->setPrefabSelection(item.selection);
-                QToolTip::showText(frame->ui->graphicsView_Prefab->mapToGlobal(event->pos()), "Selected prefab!", nullptr, {}, 1000);
+                QToolTip::showText(frame->ui->graphicsView_Prefab->mapToGlobal(event->pos()), QCoreApplication::translate("Prefab", "Selected prefab!"), nullptr, {}, 1000);
             }
         });
 
@@ -231,14 +232,14 @@ void Prefab::updatePrefabUi(QPointer<Layout> layout) {
             for (int i = 0; i < this->items.size(); i++) {
                 if (this->items[i].id == item.id) {
                     QMessageBox msgBox;
-                    msgBox.setText("Confirm Prefab Deletion");
+                    msgBox.setText(QCoreApplication::translate("Prefab", "Confirm Prefab Deletion"));
                     if (this->items[i].name.isEmpty()) {
-                        msgBox.setInformativeText("Are you sure you want to delete this prefab?");
+                        msgBox.setInformativeText(QCoreApplication::translate("Prefab", "Are you sure you want to delete this prefab?"));
                     } else {
-                        msgBox.setInformativeText(QString("Are you sure you want to delete prefab \"%1\"?").arg(this->items[i].name));
+                        msgBox.setInformativeText(QCoreApplication::translate("Prefab", "Are you sure you want to delete prefab \"%1\"?").arg(this->items[i].name));
                     }
 
-                    QPushButton *deleteButton = msgBox.addButton("Delete", QMessageBox::DestructiveRole);
+                    QPushButton *deleteButton = msgBox.addButton(QCoreApplication::translate("Prefab", "Delete"), QMessageBox::DestructiveRole);
                     msgBox.addButton(QMessageBox::Cancel);
                     msgBox.setDefaultButton(QMessageBox::Cancel);
                     msgBox.exec();
@@ -305,9 +306,9 @@ bool Prefab::tryImportDefaultPrefabs(QWidget * parent, BaseGameVersion version, 
     // The warning message when importing defaults changes if there's a pre-existing file.
     QString fileWarning;
     if (!QFileInfo::exists(absFilepath)) {
-        fileWarning = QString("This will create a file called '%1'").arg(absFilepath);
+        fileWarning = QCoreApplication::translate("Prefab", "This will create a file called '%1'").arg(absFilepath);
     } else {
-        fileWarning = QString("This will overwrite any existing prefabs in '%1'").arg(absFilepath);
+        fileWarning = QCoreApplication::translate("Prefab", "This will overwrite any existing prefabs in '%1'").arg(absFilepath);
     }
 
     // Display a dialog box to the user, asking if the default prefabs should be imported
@@ -315,7 +316,7 @@ bool Prefab::tryImportDefaultPrefabs(QWidget * parent, BaseGameVersion version, 
      QMessageBox::StandardButton prompt =
              QMessageBox::question(parent,
                                    QApplication::applicationName(),
-                                   QString("Would you like to import the default prefabs for %1? %2.")
+                                   QCoreApplication::translate("Prefab", "Would you like to import the default prefabs for %1? %2.")
                                                .arg(projectConfig.getBaseGameVersionString(version))
                                                .arg(fileWarning),
                                    QMessageBox::Yes | QMessageBox::No);
@@ -330,8 +331,8 @@ bool Prefab::tryImportDefaultPrefabs(QWidget * parent, BaseGameVersion version, 
 
             logError(QString("Error: Could not open %1 for writing").arg(absFilepath));
             QMessageBox messageBox(parent);
-            messageBox.setText("Failed to import default prefabs file!");
-            messageBox.setInformativeText(QString("Could not open \"%1\" for writing").arg(absFilepath));
+            messageBox.setText(QCoreApplication::translate("Prefab", "Failed to import default prefabs file!"));
+            messageBox.setInformativeText(QCoreApplication::translate("Prefab", "Could not open \"%1\" for writing").arg(absFilepath));
             messageBox.setIcon(QMessageBox::Warning);
             messageBox.exec();
             return false;

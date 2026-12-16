@@ -40,9 +40,9 @@ bool NewLocationDialog::validateIdName(bool allowEmpty) {
 
     QString errorText;
     if (name.isEmpty() || name == namePrefix) {
-        if (!allowEmpty) errorText = QString("%1 cannot be empty.").arg(ui->label_IdName->text());
+        if (!allowEmpty) errorText = tr("%1 cannot be empty.").arg(ui->label_IdName->text());
     } else if (!this->project->isIdentifierUnique(name)) {
-        errorText = QString("%1 '%2' is not unique.").arg(ui->label_IdName->text()).arg(name);
+        errorText = tr("%1 '%2' is not unique.").arg(ui->label_IdName->text()).arg(name);
     }
 
     bool isValid = errorText.isEmpty();

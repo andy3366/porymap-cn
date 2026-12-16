@@ -42,23 +42,23 @@ CustomScriptsEditor::~CustomScriptsEditor()
 void CustomScriptsEditor::initShortcuts() {
     auto *shortcut_remove = new Shortcut({QKeySequence("Del"), QKeySequence("Backspace")}, this, SLOT(removeSelectedScripts()));
     shortcut_remove->setObjectName("shortcut_remove");
-    shortcut_remove->setWhatsThis("Remove Selected Scripts");
+    shortcut_remove->setWhatsThis(tr("Remove Selected Scripts"));
 
     auto *shortcut_open = new Shortcut(QKeySequence(), this, SLOT(openSelectedScripts()));
     shortcut_open->setObjectName("shortcut_open");
-    shortcut_open->setWhatsThis("Open Selected Scripts");
+    shortcut_open->setWhatsThis(tr("Open Selected Scripts"));
 
     auto *shortcut_createNew = new Shortcut(QKeySequence(), this, SLOT(createNewScript()));
     shortcut_createNew->setObjectName("shortcut_createNew");
-    shortcut_createNew->setWhatsThis("Create New Script...");
+    shortcut_createNew->setWhatsThis(tr("Create New Script..."));
 
     auto *shortcut_load = new Shortcut(QKeySequence(), this, SLOT(loadScript()));
     shortcut_load->setObjectName("shortcut_load");
-    shortcut_load->setWhatsThis("Load Script...");
+    shortcut_load->setWhatsThis(tr("Load Script..."));
 
     auto *shortcut_refresh = new Shortcut(QKeySequence(), this, SLOT(userRefreshScripts()));
     shortcut_refresh->setObjectName("shortcut_refresh");
-    shortcut_refresh->setWhatsThis("Refresh Scripts");
+    shortcut_refresh->setWhatsThis(tr("Refresh Scripts"));
 
     shortcutsConfig.load();
     shortcutsConfig.setDefaultShortcuts(shortcutableObjects());
@@ -144,11 +144,11 @@ bool CustomScriptsEditor::getScriptEnabled(QListWidgetItem * item) const {
 }
 
 QString CustomScriptsEditor::chooseScript(QString dir) {
-    return FileDialog::getOpenFileName(this, "Choose Custom Script File", dir, "JavaScript Files (*.js)");
+    return FileDialog::getOpenFileName(this, tr("Choose Custom Script File"), dir, tr("JavaScript Files (*.js)"));
 }
 
 void CustomScriptsEditor::createNewScript() {
-    const QString filepath = FileDialog::getSaveFileName(this, "Create New Script File", FileDialog::getDirectory() + "/new_script.js", "JavaScript Files (*.js)");
+    const QString filepath = FileDialog::getSaveFileName(this, tr("Create New Script File"), FileDialog::getDirectory() + "/new_script.js", tr("JavaScript Files (*.js)"));
     if (filepath.isEmpty())
         return;
 
@@ -156,8 +156,8 @@ void CustomScriptsEditor::createNewScript() {
     if (!scriptFile.open(QIODevice::WriteOnly)) {
         logError(QString("Error: Could not open %1 for writing").arg(filepath));
         QMessageBox messageBox(this);
-        messageBox.setText("Failed to create new script file!");
-        messageBox.setInformativeText(QString("Could not open \"%1\" for writing").arg(filepath));
+        messageBox.setText(tr("Failed to create new script file!"));
+        messageBox.setInformativeText(tr("Could not open \"%1\" for writing").arg(filepath));
         messageBox.setIcon(QMessageBox::Warning);
         messageBox.exec();
         return;
@@ -182,7 +182,7 @@ void CustomScriptsEditor::displayNewScript(QString filepath) {
     // Verify new script path is not already in list
     for (int i = 0; i < ui->list->count(); i++) {
         if (filepath == this->getScriptFilepath(ui->list->item(i), false)) {
-            QMessageBox::information(this, QApplication::applicationName(), QString("The script '%1' is already loaded").arg(filepath));
+            QMessageBox::information(this, QApplication::applicationName(), tr("The script '%1' is already loaded").arg(filepath));
             return;
         }
     }
@@ -216,7 +216,7 @@ void CustomScriptsEditor::openScript(QListWidgetItem * item) {
     const QString path = this->getScriptFilepath(item);
     QFileInfo fileInfo(path);
     if (!fileInfo.exists() || !fileInfo.isFile()){
-        QMessageBox::warning(this, QApplication::applicationName(), QString("Failed to open script '%1'").arg(path));
+        QMessageBox::warning(this, QApplication::applicationName(), tr("Failed to open script '%1'").arg(path));
         return;
     }
     Editor::openInTextEditor(path);
@@ -236,12 +236,12 @@ void CustomScriptsEditor::openManual() {
 // We don't want this tooltip to display when we refresh programmatically, like when changes are saved.
 void CustomScriptsEditor::userRefreshScripts() {
     if (refreshScripts())
-        QToolTip::showText(ui->button_RefreshScripts->mapToGlobal(QPoint(0, 0)), "Refreshed!");
+        QToolTip::showText(ui->button_RefreshScripts->mapToGlobal(QPoint(0, 0)), tr("Refreshed!"));
 }
 
 bool CustomScriptsEditor::refreshScripts() {
     if (this->hasUnsavedChanges) {
-        if (this->prompt("Scripts have been modified, save changes and reload the script engine?", QMessageBox::Yes) == QMessageBox::No)
+        if (this->prompt(tr("Scripts have been modified, save changes and reload the script engine?"), QMessageBox::Yes) == QMessageBox::No)
             return false;
         this->save();
     }
@@ -287,7 +287,7 @@ void CustomScriptsEditor::dialogButtonClicked(QAbstractButton *button) {
 
 void CustomScriptsEditor::closeEvent(QCloseEvent* event) {
     if (this->hasUnsavedChanges) {
-        int result = this->prompt("Scripts have been modified, save changes?", QMessageBox::Cancel);
+        int result = this->prompt(tr("Scripts have been modified, save changes?"), QMessageBox::Cancel);
         if (result == QMessageBox::Cancel) {
             event->ignore();
             return;

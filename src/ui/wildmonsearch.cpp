@@ -28,7 +28,7 @@ WildMonSearch::WildMonSearch(Project *project, QWidget *parent) :
     connect(ui->comboBox_Search, &QComboBox::currentTextChanged, this, &WildMonSearch::updateResults);
 
     // Set up table header
-    static const QStringList labels = {"Group", "Field", "Level", "Chance"};
+    static const QStringList labels = {tr("Group"), tr("Field"), tr("Level"), tr("Chance")};
     ui->table_Results->setHorizontalHeaderLabels(labels);
     ui->table_Results->horizontalHeader()->setSectionResizeMode(ResultsColumn::Group,  QHeaderView::Stretch);
     ui->table_Results->horizontalHeader()->setSectionResizeMode(ResultsColumn::Field,  QHeaderView::ResizeToContents);
@@ -129,7 +129,7 @@ void WildMonSearch::updateResults(const QString &species) {
     if (results.isEmpty()) {
         static const RowData noResults = {
             .mapName = "",
-            .groupName = QStringLiteral("Species not found."),
+            .groupName = tr("Species not found."),
             .fieldName = QStringLiteral("--"),
             .levelRange = QStringLiteral("--"),
             .chance = QStringLiteral("--"),

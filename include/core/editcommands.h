@@ -5,6 +5,7 @@
 #include "blockdata.h"
 #include "mapconnection.h"
 
+#include <QCoreApplication>
 #include <QUndoCommand>
 #include <QList>
 #include <QPointer>
@@ -87,7 +88,7 @@ public:
         const Blockdata &oldCollision, const Blockdata &newCollision,
         unsigned actionId, QUndoCommand *parent = nullptr)
     : PaintMetatile(layout, oldCollision, newCollision, actionId, parent) {
-        setText("Paint Collision");
+        setText(QCoreApplication::translate("EditCommands", "Paint Collision"));
     }
 
     int id() const override { return CommandId::ID_PaintCollision; }
@@ -127,7 +128,7 @@ public:
         const Blockdata &oldMetatiles, const Blockdata &newMetatiles,
         unsigned actionId, QUndoCommand *parent = nullptr)
       : PaintMetatile(layout, oldMetatiles, newMetatiles, actionId, parent) {
-        setText("Bucket Fill Metatiles");
+        setText(QCoreApplication::translate("EditCommands", "Bucket Fill Metatiles"));
     }
 
     int id() const override { return CommandId::ID_BucketFillMetatile; }
@@ -143,7 +144,7 @@ public:
         const Blockdata &oldCollision, const Blockdata &newCollision,
         QUndoCommand *parent = nullptr)
       : PaintCollision(layout, oldCollision, newCollision, -1, parent) {
-        setText("Flood Fill Collision");
+        setText(QCoreApplication::translate("EditCommands", "Flood Fill Collision"));
     }
 
     bool mergeWith(const QUndoCommand *) override { return false; }
@@ -160,7 +161,7 @@ public:
         const Blockdata &oldMetatiles, const Blockdata &newMetatiles,
         unsigned actionId, QUndoCommand *parent = nullptr)
       : PaintMetatile(layout, oldMetatiles, newMetatiles, actionId, parent) {
-        setText("Magic Fill Metatiles");
+        setText(QCoreApplication::translate("EditCommands", "Magic Fill Metatiles"));
     }
 
     int id() const override { return CommandId::ID_MagicFillMetatile; }
@@ -175,7 +176,7 @@ public:
         const Blockdata &oldCollision, const Blockdata &newCollision,
         QUndoCommand *parent = nullptr)
     : PaintCollision(layout, oldCollision, newCollision, -1, parent) {
-        setText("Magic Fill Collision");
+        setText(QCoreApplication::translate("EditCommands", "Magic Fill Collision"));
     }
 
     bool mergeWith(const QUndoCommand *) override { return false; }

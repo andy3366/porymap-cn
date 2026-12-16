@@ -1,5 +1,7 @@
 #include "events.h"
 
+#include <QCoreApplication>
+
 #include "eventframes.h"
 #include "project.h"
 #include "config.h"
@@ -85,6 +87,17 @@ QString Event::groupToString(Event::Group group) {
     return groupToStringMap.value(group);
 }
 
+QString Event::groupToUiString(Event::Group group) {
+    static const QMap<Event::Group, const char *> groupToUiStringMap = {
+        {Event::Group::Object, QT_TRANSLATE_NOOP("Event", "Object")},
+        {Event::Group::Warp, QT_TRANSLATE_NOOP("Event", "Warp")},
+        {Event::Group::Coord, QT_TRANSLATE_NOOP("Event", "Trigger")},
+        {Event::Group::Bg, QT_TRANSLATE_NOOP("Event", "BG")},
+        {Event::Group::Heal, QT_TRANSLATE_NOOP("Event", "Heal Location")},
+    };
+    return QCoreApplication::translate("Event", groupToUiStringMap.value(group));
+}
+
 QList<Event::Group> Event::groups() {
     static QList<Event::Group> groupList = groupToStringMap.keys();
     return groupList;
@@ -118,18 +131,18 @@ QList<Event::Type> Event::types() {
 }
 
 QString Event::typeToString(Event::Type type) {
-    static const QMap<Event::Type, QString> typeToStringMap = {
-        {Event::Type::Object, "Object"},
-        {Event::Type::CloneObject, "Clone Object"},
-        {Event::Type::Warp, "Warp"},
-        {Event::Type::Trigger, "Trigger"},
-        {Event::Type::WeatherTrigger, "Weather Trigger"},
-        {Event::Type::Sign, "Sign"},
-        {Event::Type::HiddenItem, "Hidden Item"},
-        {Event::Type::SecretBase, "Secret Base"},
-        {Event::Type::HealLocation, "Heal Location"},
+    static const QMap<Event::Type, const char *> typeToStringMap = {
+        {Event::Type::Object, QT_TRANSLATE_NOOP("Event", "Object")},
+        {Event::Type::CloneObject, QT_TRANSLATE_NOOP("Event", "Clone Object")},
+        {Event::Type::Warp, QT_TRANSLATE_NOOP("Event", "Warp")},
+        {Event::Type::Trigger, QT_TRANSLATE_NOOP("Event", "Trigger")},
+        {Event::Type::WeatherTrigger, QT_TRANSLATE_NOOP("Event", "Weather Trigger")},
+        {Event::Type::Sign, QT_TRANSLATE_NOOP("Event", "Sign")},
+        {Event::Type::HiddenItem, QT_TRANSLATE_NOOP("Event", "Hidden Item")},
+        {Event::Type::SecretBase, QT_TRANSLATE_NOOP("Event", "Secret Base")},
+        {Event::Type::HealLocation, QT_TRANSLATE_NOOP("Event", "Heal Location")},
     };
-    return typeToStringMap.value(type);
+    return QCoreApplication::translate("Event", typeToStringMap.value(type));
 }
 
 QPixmap Event::loadPixmap(Project *project) {

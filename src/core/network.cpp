@@ -48,7 +48,7 @@ NetworkReplyData * NetworkAccessManager::get(const QUrl &url) {
         auto time = porymapConfig.rateLimitTimes.value(url);
         if (!time.isNull() && time > QDateTime::currentDateTime()) {
             data->m_retryAfter = time;
-            data->m_error = QString("Rate limit reached. Please try again after %1.").arg(data->m_retryAfter.toString());
+            data->m_error = tr("Rate limit reached. Please try again after %1.").arg(data->m_retryAfter.toString());
             QTimer::singleShot(1000, data, &NetworkReplyData::finish); // We can't emit this signal before caller has a chance to connect
             return data;
         }
@@ -93,7 +93,7 @@ void NetworkAccessManager::processReply(QNetworkReply * reply, NetworkReplyData 
         if (cacheEntry)
             data->m_body = cacheEntry->data;
         else
-            data->m_error = "Failed to read webpage from cache.";
+            data->m_error = tr("Failed to read webpage from cache.");
         return;
     }
 
@@ -109,11 +109,11 @@ void NetworkAccessManager::processReply(QNetworkReply * reply, NetworkReplyData 
             data->m_retryAfter = QDateTime::currentDateTime().addSecs(DefaultWaitTime);
         }
         if (statusCode == 429) {
-            data->m_error = "Too many requests. ";
+            data->m_error = tr("Too many requests. ");
         } else if (statusCode == 503) {
-            data->m_error = "Service busy or unavailable. ";
+            data->m_error = tr("Service busy or unavailable. ");
         }
-        data->m_error.append(QString("Please try again after %1.").arg(data->m_retryAfter.toString()));
+        data->m_error.append(tr("Please try again after %1.").arg(data->m_retryAfter.toString()));
         porymapConfig.rateLimitTimes.insert(url, data->m_retryAfter);
         return;
     }
@@ -125,7 +125,7 @@ void NetworkAccessManager::processReply(QNetworkReply * reply, NetworkReplyData 
         auto limitReset = reply->rawHeader("x-ratelimit-reset").toLongLong(&ok);
         data->m_retryAfter = ok ? QDateTime::fromSecsSinceEpoch(limitReset).toLocalTime()
                                 : QDateTime::currentDateTime().addSecs(DefaultWaitTime);;
-        data->m_error = QString("Too many requests. Please try again after %1.").arg(data->m_retryAfter.toString());
+        data->m_error = tr("Too many requests. Please try again after %1.").arg(data->m_retryAfter.toString());
         porymapConfig.rateLimitTimes.insert(url, data->m_retryAfter);
         return;
     }

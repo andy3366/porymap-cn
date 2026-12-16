@@ -1,6 +1,8 @@
 #include "aboutporymap.h"
 #include "ui_aboutporymap.h"
 
+#include <QCoreApplication>
+
 AboutPorymap::AboutPorymap(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::AboutPorymap)
@@ -20,7 +22,7 @@ AboutPorymap::AboutPorymap(QWidget *parent) :
 
 QString AboutPorymap::getVersionString() {
     static const QString commitHash = QStringLiteral(PORYMAP_LATEST_COMMIT);
-    static const QString versionString = QString("Version %1%2\nQt %3 (%4)\n%5")
+    static const QString versionString = QCoreApplication::translate("AboutPorymap", "Version %1%2\nQt %3 (%4)\n%5")
                                         .arg(QCoreApplication::applicationVersion())
                                         .arg(commitHash.isEmpty() ? "" : QString(" (%1)").arg(commitHash))
                                         .arg(QStringLiteral(QT_VERSION_STR))

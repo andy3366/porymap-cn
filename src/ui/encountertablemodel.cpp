@@ -94,21 +94,21 @@ QVariant EncounterTableModel::headerData(int section, Qt::Orientation orientatio
     if (role == Qt::DisplayRole && orientation == Qt::Horizontal) {
         switch (section) {
         case ColumnType::Slot:
-            return QString("Slot");
+            return tr("Slot");
         case ColumnType::Group:
-            return QString("Group");
+            return tr("Group");
         case ColumnType::Species:
-            return QString("Species");
+            return tr("Species");
         case ColumnType::MinLevel:
-            return QString("Min Level");
+            return tr("Min Level");
         case ColumnType::MaxLevel:
-            return QString("Max Level");
+            return tr("Max Level");
         case ColumnType::EncounterChance:
-            return QString("Encounter Chance");
+            return tr("Encounter Chance");
         case ColumnType::SlotRatio:
-            return QString("Slot Ratio");
+            return tr("Slot Ratio");
         case ColumnType::EncounterRate:
-            return QString("Encounter Rate");
+            return tr("Encounter Rate");
         default:
             return QVariant();
         }

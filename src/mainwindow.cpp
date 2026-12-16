@@ -237,43 +237,43 @@ void MainWindow::initExtraShortcuts() {
 
     auto *shortcutReset_Zoom = new Shortcut(QKeySequence("Ctrl+0"), this, SLOT(resetMapViewScale()));
     shortcutReset_Zoom->setObjectName("shortcutZoom_Reset");
-    shortcutReset_Zoom->setWhatsThis("Zoom Reset");
+    shortcutReset_Zoom->setWhatsThis(tr("Zoom Reset"));
 
     auto *shortcutDuplicate_Events = new Shortcut(QKeySequence("Ctrl+D"), this, SLOT(duplicate()));
     shortcutDuplicate_Events->setObjectName("shortcutDuplicate_Events");
-    shortcutDuplicate_Events->setWhatsThis("Duplicate Selected Event(s)");
+    shortcutDuplicate_Events->setWhatsThis(tr("Duplicate Selected Event(s)"));
 
     auto *shortcutToggle_Border = new Shortcut(QKeySequence(), ui->checkBox_ToggleBorder, SLOT(toggle()));
     shortcutToggle_Border->setObjectName("shortcutToggle_Border");
-    shortcutToggle_Border->setWhatsThis("Toggle Border");
+    shortcutToggle_Border->setWhatsThis(tr("Toggle Border"));
 
     auto *shortcutToggle_Smart_Paths = new Shortcut(QKeySequence(), ui->checkBox_smartPaths, SLOT(toggle()));
     shortcutToggle_Smart_Paths->setObjectName("shortcutToggle_Smart_Paths");
-    shortcutToggle_Smart_Paths->setWhatsThis("Toggle Smart Paths");
+    shortcutToggle_Smart_Paths->setWhatsThis(tr("Toggle Smart Paths"));
 
     auto *shortcutHide_Show = new Shortcut(QKeySequence(), this, SLOT(mapListShortcut_ToggleEmptyFolders()));
     shortcutHide_Show->setObjectName("shortcutHide_Show");
-    shortcutHide_Show->setWhatsThis("Map List: Hide/Show Empty Folders");
+    shortcutHide_Show->setWhatsThis(tr("Map List: Hide/Show Empty Folders"));
 
     auto *shortcutExpand_All = new Shortcut(QKeySequence(), this, SLOT(mapListShortcut_ExpandAll()));
     shortcutExpand_All->setObjectName("shortcutExpand_All");
-    shortcutExpand_All->setWhatsThis("Map List: Expand all folders");
+    shortcutExpand_All->setWhatsThis(tr("Map List: Expand all folders"));
 
     auto *shortcutCollapse_All = new Shortcut(QKeySequence(), this, SLOT(mapListShortcut_CollapseAll()));
     shortcutCollapse_All->setObjectName("shortcutCollapse_All");
-    shortcutCollapse_All->setWhatsThis("Map List: Collapse all folders");
+    shortcutCollapse_All->setWhatsThis(tr("Map List: Collapse all folders"));
 
     auto *shortcut_Open_Scripts = new Shortcut(QKeySequence(), ui->toolButton_Open_Scripts, SLOT(click()));
     shortcut_Open_Scripts->setObjectName("shortcut_Open_Scripts");
-    shortcut_Open_Scripts->setWhatsThis("Open Map Scripts");
+    shortcut_Open_Scripts->setWhatsThis(tr("Open Map Scripts"));
 
-    copyAction = new QAction("Copy", this);
+    copyAction = new QAction(tr("Copy"), this);
     copyAction->setShortcut(QKeySequence("Ctrl+C"));
     connect(copyAction, &QAction::triggered, this, &MainWindow::copy);
     ui->menuEdit->addSeparator();
     ui->menuEdit->addAction(copyAction);
 
-    pasteAction = new QAction("Paste", this);
+    pasteAction = new QAction(tr("Paste"), this);
     pasteAction->setShortcut(QKeySequence("Ctrl+V"));
     connect(pasteAction, &QAction::triggered, this, &MainWindow::paste);
     ui->menuEdit->addAction(pasteAction);
@@ -311,11 +311,11 @@ void MainWindow::initLogStatusBar() {
 
 void MainWindow::initCustomUI() {
     static const QMap<int, QString> mainTabNames = {
-        {MainTab::Map, "Map"},
-        {MainTab::Events, "Events"},
-        {MainTab::Header, "Header"},
-        {MainTab::Connections, "Connections"},
-        {MainTab::WildPokemon, "Wild Pokemon"},
+        {MainTab::Map, tr("Map")},
+        {MainTab::Events, tr("Events")},
+        {MainTab::Header, tr("Header")},
+        {MainTab::Connections, tr("Connections")},
+        {MainTab::WildPokemon, tr("Wild Pokemon")},
     };
 
     static const QMap<int, QIcon> mainTabIcons = {
@@ -463,7 +463,7 @@ void MainWindow::initEditor() {
     this->undoView->setAttribute(Qt::WA_QuitOnClose, false);
 
     // Show the EditHistory dialog with Ctrl+E
-    QAction *showHistory = new QAction("Show Edit History...", this);
+    QAction *showHistory = new QAction(tr("Show Edit History..."), this);
     showHistory->setObjectName("action_ShowEditHistory");
     showHistory->setShortcut(QKeySequence("Ctrl+E"));
     connect(showHistory, &QAction::triggered, this, &MainWindow::openEditHistory);
@@ -516,7 +516,7 @@ void MainWindow::initMapList() {
 
     // Create add map/layout button
     QPushButton *buttonAdd = new QPushButton(QIcon(":/icons/add.ico"), "");
-    buttonAdd->setToolTip("Create new map");
+    buttonAdd->setToolTip(tr("Create new map"));
     connect(buttonAdd, &QPushButton::clicked, this, &MainWindow::openNewMapDialog);
     buttonLayout->addWidget(buttonAdd);
 
@@ -539,7 +539,7 @@ void MainWindow::initMapList() {
 
     auto backArrow = new QToolButton(navigationFrame);
     backArrow->setArrowType(Qt::LeftArrow);
-    backArrow->setToolTip("Open previous map");
+    backArrow->setToolTip(tr("Open previous map"));
     backArrow->setEnabled(false);
     connect(backArrow, &QToolButton::clicked, this, &MainWindow::openPreviousMap);
     connect(ui->actionBack, &QAction::triggered, this, &MainWindow::openPreviousMap);
@@ -548,7 +548,7 @@ void MainWindow::initMapList() {
 
     auto forwardArrow = new QToolButton(navigationFrame);
     forwardArrow->setArrowType(Qt::RightArrow);
-    forwardArrow->setToolTip("Open next map");
+    forwardArrow->setToolTip(tr("Open next map"));
     forwardArrow->setEnabled(false);
     connect(forwardArrow, &QToolButton::clicked, this, &MainWindow::openNextMap);
     connect(ui->actionForward, &QAction::triggered, this, &MainWindow::openNextMap);
@@ -636,13 +636,13 @@ void MainWindow::updateWindowTitle() {
     }
 
     if (editor->map) {
-        setWindowTitle(QString("%1%2 - %3")
+        setWindowTitle(tr("%1%2 - %3")
             .arg(editor->map->hasUnsavedChanges() ? "* " : "")
             .arg(editor->map->name())
             .arg(projectName)
         );
     } else {
-        setWindowTitle(QString("%1%2 - %3")
+        setWindowTitle(tr("%1%2 - %3")
             .arg(editor->layout->hasUnsavedChanges() ? "* " : "")
             .arg(editor->layout->name)
             .arg(projectName)
@@ -806,14 +806,14 @@ bool MainWindow::openProject(QString dir, bool initial) {
 
     if (porymapConfig.showProjectLoadingScreen) porysplash->start();
 
-    porysplash->showLoadingMessage("config");
+    porysplash->showLoadingMessage(tr("config"));
     if (!projectConfig.load(dir) || !userConfig.load(dir)) {
         showProjectOpenFailure();
         porysplash->stop();
         return false;
     }
 
-    porysplash->showLoadingMessage("custom scripts");
+    porysplash->showLoadingMessage(tr("custom scripts"));
     Scripting::init(this);
 
     // Create the project
@@ -830,7 +830,7 @@ bool MainWindow::openProject(QString dir, bool initial) {
     this->editor->setProject(project);
 
     // Make sure project looks reasonable before attempting to load it
-    porysplash->showMessage("Verifying project");
+    porysplash->showMessage(tr("Verifying project"));
     if (isInvalidProject(this->editor->project)) {
         delete this->editor->project;
         porysplash->stop();
@@ -867,7 +867,7 @@ bool MainWindow::openProject(QString dir, bool initial) {
 }
 
 bool MainWindow::loadProjectData() {
-    porysplash->showLoadingMessage("project");
+    porysplash->showLoadingMessage(tr("project"));
     bool success = editor->project->load();
     Scripting::populateGlobalObject(this);
     return success;
@@ -883,11 +883,11 @@ bool MainWindow::checkProjectSanity(Project *project) {
 
     logWarn(QString("The directory '%1' failed the project sanity check.").arg(project->root));
 
-    ErrorMessage msgBox(QStringLiteral("The selected directory appears to be invalid."), porysplash);
-    msgBox.setInformativeText(QString("The directory '%1' is missing key files.\n\n"
+    ErrorMessage msgBox(tr("The selected directory appears to be invalid."), porysplash);
+    msgBox.setInformativeText(tr("The directory '%1' is missing key files.\n\n"
                                       "Make sure you selected the correct project directory "
                                       "(the one used to make your .gba file, e.g. 'pokeemerald').").arg(project->root));
-    auto tryAnyway = msgBox.addButton("Try Anyway", QMessageBox::ActionRole);
+    auto tryAnyway = msgBox.addButton(tr("Try Anyway"), QMessageBox::ActionRole);
     msgBox.exec();
     if (msgBox.clickedButton() == tryAnyway) {
         // The user has chosen to try to load this project anyway.
@@ -917,13 +917,13 @@ bool MainWindow::checkProjectVersion(Project *project) {
             //       It is very plausible that the user may have reproduced the required changes in an
             //       unknown commit, rather than merging the required changes directly from the base repo.
             //       In this case the 'projectVersion' may actually be too old to use for their repo.
-            ErrorMessage msgBox(QStringLiteral("Your project may be incompatible!"), porysplash);
+            ErrorMessage msgBox(tr("Your project may be incompatible!"), porysplash);
             msgBox.setTextFormat(Qt::RichText);
-            msgBox.setInformativeText(QString("Make sure '%1' has all the required changes for Porymap version %2.<br>"
+            msgBox.setInformativeText(tr("Make sure '%1' has all the required changes for Porymap version %2.<br>"
                                               "See <a href=\"https://huderlem.github.io/porymap/manual/breaking-changes.html\">Breaking Changes</a> in the manual for more details")
                                               .arg(project->getProjectTitle())
                                               .arg(porymapVersion.majorVersion()));
-            auto tryAnyway = msgBox.addButton("Try Anyway", QMessageBox::ActionRole);
+            auto tryAnyway = msgBox.addButton(tr("Try Anyway"), QMessageBox::ActionRole);
             msgBox.exec();
             if (msgBox.clickedButton() != tryAnyway){
                 return false;
@@ -942,7 +942,7 @@ void MainWindow::showProjectOpenFailure() {
         restoreWindowState();
         show();
     }
-    RecentErrorMessage::show(QStringLiteral("There was an error opening the project."), this);
+    RecentErrorMessage::show(tr("There was an error opening the project."), this);
 }
 
 bool MainWindow::isProjectOpen() {
@@ -950,7 +950,7 @@ bool MainWindow::isProjectOpen() {
 }
 
 bool MainWindow::setInitialMap() {
-    porysplash->showMessage("Opening initial map");
+    porysplash->showMessage(tr("Opening initial map"));
 
     const QString recent = userConfig.recentMapOrLayout;
     if (editor->project->isKnownMap(recent)) {
@@ -1002,7 +1002,7 @@ void MainWindow::refreshRecentProjectsMenu() {
     // Add action to clear list of paths
     if (!ui->menuOpen_Recent_Project->actions().isEmpty())
          ui->menuOpen_Recent_Project->addSeparator();
-    QAction *clearAction = ui->menuOpen_Recent_Project->addAction("Clear Items", [this](){
+    QAction *clearAction = ui->menuOpen_Recent_Project->addAction(tr("Clear Items"), [this](){
         QStringList paths = QStringList();
         if (isProjectOpen())
             paths.append(this->editor->project->root);
@@ -1043,13 +1043,13 @@ void MainWindow::showFileWatcherWarning() {
     }
 
     if (modifiedFiles.count() == 1) {
-        this->fileWatcherWarning->setText(QString("The file %1 has changed on disk. Would you like to reload the project?").arg(modifiedFiles.first()));
+        this->fileWatcherWarning->setText(tr("The file %1 has changed on disk. Would you like to reload the project?").arg(modifiedFiles.first()));
     } else {
-        this->fileWatcherWarning->setText(QStringLiteral("Some project files have changed on disk. Would you like to reload the project?"));
-        this->fileWatcherWarning->setDetailedText(QStringLiteral("The following files have changed:\n") + modifiedFiles.join("\n"));
+        this->fileWatcherWarning->setText(tr("Some project files have changed on disk. Would you like to reload the project?"));
+        this->fileWatcherWarning->setDetailedText(tr("The following files have changed:\n") + modifiedFiles.join("\n"));
     }
 
-    this->fileWatcherWarning->setCheckBox(new QCheckBox("Do not ask again."));
+    this->fileWatcherWarning->setCheckBox(new QCheckBox(tr("Do not ask again.")));
     connect(this->fileWatcherWarning->checkBox(), &QCheckBox::toggled, [this](bool checked) {
         porymapConfig.monitorFiles = !checked;
         if (this->preferenceEditor)
@@ -1060,7 +1060,7 @@ void MainWindow::showFileWatcherWarning() {
 }
 
 void MainWindow::on_action_Open_Project_triggered() {
-    QString dir = FileDialog::getExistingDirectory(this, QStringLiteral("Choose Project Folder"));
+    QString dir = FileDialog::getExistingDirectory(this, tr("Choose Project Folder"));
     if (!dir.isEmpty())
         openProject(dir);
 }
@@ -1146,14 +1146,14 @@ void MainWindow::resetMapNavigation() {
 // Use when the user is specifically requesting a map to open.
 bool MainWindow::userSetMap(const QString &mapName) {
     if (mapName.isEmpty()) {
-        WarningMessage::show(QStringLiteral("Cannot open map with empty name."), this);
+        WarningMessage::show(tr("Cannot open map with empty name."), this);
         return false;
     }
 
     if (mapName == editor->project->getDynamicMapName()) {
-        auto msgBox = new WarningMessage(QString("Cannot open map '%1'.").arg(mapName), this);
+        auto msgBox = new WarningMessage(tr("Cannot open map '%1'.").arg(mapName), this);
         msgBox->setAttribute(Qt::WA_DeleteOnClose);
-        msgBox->setInformativeText(QStringLiteral("This map name is a placeholder to indicate that the warp's map will be set programmatically."));
+        msgBox->setInformativeText(tr("This map name is a placeholder to indicate that the warp's map will be set programmatically."));
         msgBox->open();
         return false;
     }
@@ -1163,7 +1163,7 @@ bool MainWindow::userSetMap(const QString &mapName) {
         return true; // Already set
 
     if (!setMap(mapName)) {
-        RecentErrorMessage::show(QString("There was an error opening map '%1'.").arg(mapName), this);
+        RecentErrorMessage::show(tr("There was an error opening map '%1'.").arg(mapName), this);
         return false;
     }
     recordMapNavigation(prevItem);
@@ -1219,7 +1219,7 @@ void MainWindow::setLayoutOnlyMode(bool layoutOnly) {
     ui->mainTabBar->setTabEnabled(MainTab::WildPokemon, mapEditingEnabled && this->editor->project->wildEncountersLoaded);
 
     // Set a tool tip to explain why the tabs are disabled.
-    static const QString disabledToolTip = Util::toHtmlParagraph("You are in layout-only mode. This tab is only enabled when a map is open.");
+    static const QString disabledToolTip = Util::toHtmlParagraph(tr("You are in layout-only mode. This tab is only enabled when a map is open."));
     QString toolTip = mapEditingEnabled ? QString() : disabledToolTip;
     ui->mainTabBar->setTabToolTip(MainTab::Events, toolTip);
     ui->mainTabBar->setTabToolTip(MainTab::Header, toolTip);
@@ -1234,7 +1234,7 @@ void MainWindow::setLayoutOnlyMode(bool layoutOnly) {
 // Use when the user is specifically requesting a layout to open.
 bool MainWindow::userSetLayout(const QString &layoutId) {
     if (layoutId.isEmpty()) {
-        WarningMessage::show(QStringLiteral("Cannot open layout with empty ID."), this);
+        WarningMessage::show(tr("Cannot open layout with empty ID."), this);
         return false;
     }
 
@@ -1243,7 +1243,7 @@ bool MainWindow::userSetLayout(const QString &layoutId) {
         return true; // Already set
 
     if (!setLayout(layoutId)) {
-        RecentErrorMessage::show(QString("There was an error opening layout '%1'.").arg(layoutId), this);
+        RecentErrorMessage::show(tr("There was an error opening layout '%1'.").arg(layoutId), this);
         return false;
     }
 
@@ -1357,7 +1357,7 @@ void MainWindow::openEventMap(Event *sourceEvent) {
             return;
         targetMapName = this->editor->project->secretBaseIdToMapName(baseId);
         if (targetMapName.isEmpty()) {
-            WarningMessage::show(QString("Failed to determine which map '%1' refers to.").arg(baseId), this);
+            WarningMessage::show(tr("Failed to determine which map '%1' refers to.").arg(baseId), this);
             return;
         }
 
@@ -1406,7 +1406,7 @@ void MainWindow::on_comboBox_LayoutSelector_currentTextChanged(const QString &te
 
     Layout* layout = this->editor->project->loadLayout(text);
     if (!layout) {
-        RecentErrorMessage::show(QString("Unable to set layout '%1'.").arg(text), this);
+        RecentErrorMessage::show(tr("Unable to set layout '%1'.").arg(text), this);
 
         // New layout failed to load, restore previous layout
         const QSignalBlocker b(ui->comboBox_LayoutSelector);
@@ -1432,7 +1432,7 @@ void MainWindow::onLayoutSelectorEditingFinished() {
 
 // Update the UI using information we've read from the user's project files.
 bool MainWindow::setProjectUI() {
-    porysplash->showLoadingMessage("project UI");
+    porysplash->showLoadingMessage(tr("project UI"));
 
     Project *project = editor->project;
 
@@ -1620,54 +1620,54 @@ void MainWindow::onOpenMapListContextMenu(const QPoint &point) {
 
     if (itemType == "map_name") {
         // Right-clicking on a map.
-        openItemAction = menu.addAction("Open Map");
-        connect(menu.addAction("Open JSON file"), &QAction::triggered, [this, itemName] {
+        openItemAction = menu.addAction(tr("Open Map"));
+        connect(menu.addAction(tr("Open JSON file")), &QAction::triggered, [this, itemName] {
             this->editor->openMapJson(itemName);
         });
         menu.addSeparator();
-        copyListNameAction = menu.addAction("Copy Map Name");
-        copyToolTipAction = menu.addAction("Copy Map ID");
+        copyListNameAction = menu.addAction(tr("Copy Map Name"));
+        copyToolTipAction = menu.addAction(tr("Copy Map ID"));
         menu.addSeparator();
-        connect(menu.addAction("Duplicate Map"), &QAction::triggered, [this, itemName] {
+        connect(menu.addAction(tr("Duplicate Map")), &QAction::triggered, [this, itemName] {
             openDuplicateMapDialog(itemName);
         });
         //menu.addSeparator();
         //connect(menu.addAction("Delete Map"), &QAction::triggered, [this, index] { deleteMapListItem(index); }); // TODO: No support for deleting maps
     } else if (itemType == "map_group") {
         // Right-clicking on a map group folder
-        addToFolderAction = menu.addAction("Add New Map to Group");
+        addToFolderAction = menu.addAction(tr("Add New Map to Group"));
         menu.addSeparator();
-        deleteFolderAction = menu.addAction("Delete Map Group");
+        deleteFolderAction = menu.addAction(tr("Delete Map Group"));
     } else if (itemType == "map_section") {
         // Right-clicking on a MAPSEC folder
-        addToFolderAction = menu.addAction("Add New Map to Location");
+        addToFolderAction = menu.addAction(tr("Add New Map to Location"));
         menu.addSeparator();
-        copyListNameAction = menu.addAction("Copy Location ID Name");
-        copyToolTipAction = menu.addAction("Copy Location In-Game Name");
+        copyListNameAction = menu.addAction(tr("Copy Location ID Name"));
+        copyToolTipAction = menu.addAction(tr("Copy Location In-Game Name"));
         menu.addSeparator();
-        deleteFolderAction = menu.addAction("Delete Location");
+        deleteFolderAction = menu.addAction(tr("Delete Location"));
         if (itemName == this->editor->project->getEmptyMapsecName())
             deleteFolderAction->setEnabled(false); // Disallow deleting the default name
         menu.addSeparator();
-        sortFoldersAction = menu.addAction(list->isSortingEnabled() ? "Sort List by Value" : "Sort List Alphabetically");
+        sortFoldersAction = menu.addAction(list->isSortingEnabled() ? tr("Sort List by Value") : tr("Sort List Alphabetically"));
     } else if (itemType == "map_layout") {
         // Right-clicking on a map layout
-        openItemAction = menu.addAction("Open Layout");
-        connect(menu.addAction("Open JSON file"), &QAction::triggered, [this, itemName] {
+        openItemAction = menu.addAction(tr("Open Layout"));
+        connect(menu.addAction(tr("Open JSON file")), &QAction::triggered, [this, itemName] {
             this->editor->openLayoutJson(itemName);
         });
         menu.addSeparator();
-        copyListNameAction = menu.addAction("Copy Layout Name");
-        copyToolTipAction = menu.addAction("Copy Layout ID");
+        copyListNameAction = menu.addAction(tr("Copy Layout Name"));
+        copyToolTipAction = menu.addAction(tr("Copy Layout ID"));
         menu.addSeparator();
-        connect(menu.addAction("Duplicate Layout"), &QAction::triggered, [this, itemName] {
+        connect(menu.addAction(tr("Duplicate Layout")), &QAction::triggered, [this, itemName] {
             openDuplicateLayoutDialog(itemName);
         });
-        addToFolderAction = menu.addAction("Add New Map with Layout");
+        addToFolderAction = menu.addAction(tr("Add New Map with Layout"));
         //menu.addSeparator();
         //deleteFolderAction = menu.addAction("Delete Layout"); // TODO: No support for deleting layouts
         menu.addSeparator();
-        sortFoldersAction = menu.addAction(list->isSortingEnabled() ? "Sort List by Value" : "Sort List Alphabetically");
+        sortFoldersAction = menu.addAction(list->isSortingEnabled() ? tr("Sort List by Value") : tr("Sort List Alphabetically"));
     }
 
     if (addToFolderAction) {
@@ -1801,7 +1801,7 @@ void MainWindow::openDuplicateMapDialog(const QString &mapName) {
         auto dialog = new NewMapDialog(this->editor->project, map, this);
         dialog->open();
     } else {
-        RecentErrorMessage::show(QString("Unable to duplicate '%1'.").arg(mapName), this);
+        RecentErrorMessage::show(tr("Unable to duplicate '%1'.").arg(mapName), this);
     }
 }
 
@@ -1822,7 +1822,7 @@ void MainWindow::openDuplicateLayoutDialog(const QString &layoutId) {
         auto dialog = createNewLayoutDialog(layout);
         dialog->open();
     } else {
-        RecentErrorMessage::show(QString("Unable to duplicate '%1'.").arg(layoutId), this);
+        RecentErrorMessage::show(tr("Unable to duplicate '%1'.").arg(layoutId), this);
     }
 }
 
@@ -1832,7 +1832,7 @@ void MainWindow::on_actionNew_Tileset_triggered() {
         // Unlike creating a new map or layout (which immediately opens the new item)
         // creating a new tileset has no visual feedback that it succeeded, so we show a message.
         // It's important that we do this after the dialog has closed (sheet modal dialogs on macOS don't seem to play nice together).
-        InfoMessage::show(QString("New tileset created at '%1'!").arg(tileset->getExpectedDir()), this);
+        InfoMessage::show(tr("New tileset created at '%1'!").arg(tileset->getExpectedDir()), this);
     });
     dialog->open();
 }
@@ -2000,15 +2000,15 @@ void MainWindow::on_action_Save_triggered() {
 bool MainWindow::save(bool currentOnly) {
     bool success = currentOnly ? this->editor->saveCurrent() : this->editor->saveAll();
     if (!success) {
-        RecentErrorMessage::show(QStringLiteral("Failed to save some project changes."), this);
+        RecentErrorMessage::show(tr("Failed to save some project changes."), this);
     }
     updateWindowTitle();
     updateMapList();
 
     if (success && !porymapConfig.shownInGameReloadMessage) {
         // Show a one-time warning that the user may need to reload their map to see their new changes.
-        InfoMessage::show(QStringLiteral("Reload your map in-game!"),
-                          QStringLiteral("If your game is currently saved on a map you have edited, "
+        InfoMessage::show(tr("Reload your map in-game!"),
+                          tr("If your game is currently saved on a map you have edited, "
                                          "the changes may not appear until you leave the map and return."),
                           this);
         porymapConfig.shownInGameReloadMessage = true;
@@ -2217,7 +2217,7 @@ void MainWindow::paste() {
                     return;
 
                 if (!this->editor->canAddEvents(newEvents)) {
-                    WarningMessage::show(QStringLiteral("Unable to paste, the maximum number of events would be exceeded."), this);
+                    WarningMessage::show(tr("Unable to paste, the maximum number of events would be exceeded."), this);
                     qDeleteAll(newEvents);
                     return;
                 }
@@ -2421,7 +2421,7 @@ void MainWindow::resetMapViewScale() {
 void MainWindow::tryAddEventTab(QWidget * tab) {
     auto group = getEventGroupFromTabWidget(tab);
     if (this->editor->map && this->editor->map->getNumEvents(group))
-        ui->tabWidget_EventType->addTab(tab, QString("%1s").arg(Event::groupToString(group)));
+        ui->tabWidget_EventType->addTab(tab, tr("%1s").arg(Event::groupToUiString(group)));
 }
 
 void MainWindow::displayEventTabs() {
@@ -2545,7 +2545,7 @@ void MainWindow::updateSelectedEvents() {
         ui->tabWidget_EventType->removeTab(ui->tabWidget_EventType->indexOf(ui->tab_Multiple));
     }
     else if (events.length() > 1) {
-        ui->tabWidget_EventType->addTab(ui->tab_Multiple, "Multiple");
+        ui->tabWidget_EventType->addTab(ui->tab_Multiple, tr("Multiple"));
         ui->tabWidget_EventType->setCurrentWidget(ui->tab_Multiple);
     }
 
@@ -2596,11 +2596,11 @@ void MainWindow::updateSelectedEvents() {
         ui->tabWidget_EventType->hide();
 
         if (this->editor->map && this->editor->map->isInheritingEvents()) {
-            QString message = QString("<span style=\"color:red;\">NOTE:</span> This map inherits events from %1."
+            QString message = tr("<span style=\"color:red;\">NOTE:</span> This map inherits events from %1."
                                       "<br>Adding any events will separate it from that map.").arg(this->editor->map->sharedEventsMap());
             ui->label_NoEvents->setText(message);
         } else {
-            ui->label_NoEvents->setText(QStringLiteral("There are no events on the current map."));
+            ui->label_NoEvents->setText(tr("There are no events on the current map."));
         }
         ui->label_NoEvents->show();
     }
@@ -2763,7 +2763,7 @@ void MainWindow::on_action_Export_Map_Image_triggered() {
 
 void MainWindow::on_actionExport_Stitched_Map_Image_triggered() {
     if (!this->editor->map) {
-        WarningMessage::show(QStringLiteral("Map stitch images are not possible without a map selected."), this);
+        WarningMessage::show(tr("Map stitch images are not possible without a map selected."), this);
         return;
     }
     showExportMapImageWindow(ImageExporterMode::Stitch);
@@ -2774,7 +2774,7 @@ void MainWindow::on_actionExport_Map_Timelapse_Image_triggered() {
 }
 
 void MainWindow::on_actionImport_Map_from_Advance_Map_1_92_triggered() {
-    QString filepath = FileDialog::getOpenFileName(this, "Import Map from Advance Map 1.92", "", "Advance Map 1.92 Map Files (*.map)");
+    QString filepath = FileDialog::getOpenFileName(this, tr("Import Map from Advance Map 1.92"), "", tr("Advance Map 1.92 Map Files (*.map)"));
     if (filepath.isEmpty()) {
         return;
     }
@@ -2782,7 +2782,7 @@ void MainWindow::on_actionImport_Map_from_Advance_Map_1_92_triggered() {
     bool error = false;
     Layout *mapLayout = AdvanceMapParser::parseLayout(filepath, &error, editor->project);
     if (error) {
-        RecentErrorMessage::show(QStringLiteral("Failed to import map from Advance Map 1.92 .map file."), this);
+        RecentErrorMessage::show(tr("Failed to import map from Advance Map 1.92 .map file."), this);
         delete mapLayout;
         return;
     }
@@ -3081,7 +3081,7 @@ void MainWindow::on_actionProject_Settings_triggered() {
 }
 
 void MainWindow::onWarpBehaviorWarningClicked() {
-    static const QString informative = QStringLiteral(
+    static const QString informative = tr(
         "<html><head/><body><p>"
         "For instance, most floor metatiles in a cave have the metatile behavior <b>MB_CAVE</b>, but the floor space in front of an exit "
         "will have <b>MB_SOUTH_ARROW_WARP</b>, which is treated specially in your project's code to allow a Warp Event to warp the player. "
@@ -3096,8 +3096,8 @@ void MainWindow::onWarpBehaviorWarningClicked() {
         "<br></html></body></p>"
     );
 
-    auto msgBox = new InfoMessage(QStringLiteral("Warp Events only function as exits on certain metatiles"), this);
-    auto settingsButton = msgBox->addButton("Open Settings...", QMessageBox::ActionRole);
+    auto msgBox = new InfoMessage(tr("Warp Events only function as exits on certain metatiles"), this);
+    auto settingsButton = msgBox->addButton(tr("Open Settings..."), QMessageBox::ActionRole);
     msgBox->setAttribute(Qt::WA_DeleteOnClose);
     msgBox->setTextFormat(Qt::RichText);
     msgBox->setInformativeText(informative);
@@ -3221,8 +3221,8 @@ bool MainWindow::initRegionMapEditor(bool silent) {
 }
 
 bool MainWindow::askToFixRegionMapEditor() {
-    RecentErrorMessage msgBox(QStringLiteral("There was an error opening the region map data."), this);
-    auto reconfigButton = msgBox.addButton("Reconfigure", QMessageBox::ActionRole);
+    RecentErrorMessage msgBox(tr("There was an error opening the region map data."), this);
+    auto reconfigButton = msgBox.addButton(tr("Reconfigure"), QMessageBox::ActionRole);
     msgBox.exec();
     if (msgBox.clickedButton() == reconfigButton) {
         if (this->regionMapEditor->reconfigure()) {
@@ -3280,7 +3280,7 @@ bool MainWindow::closeProject() {
         return false;
 
     if (this->editor->project->hasUnsavedChanges()) {
-        auto reply = SaveChangesMessage::show(QStringLiteral("The project"), this);
+        auto reply = SaveChangesMessage::show(tr("The project"), this);
         if (reply == QMessageBox::Yes) {
             if (!save())
                 return false;

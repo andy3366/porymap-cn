@@ -1,10 +1,12 @@
 #include "regionmapeditcommands.h"
 
+#include <QCoreApplication>
+
 
 
 EditTilemap::EditTilemap(RegionMap *map, QByteArray oldTilemap, QByteArray newTilemap, unsigned actionId, QUndoCommand *parent)
     : QUndoCommand(parent) {
-    setText("Edit Tilemap");
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Edit Tilemap"));
 
     this->map = map;
     this->oldTilemap = oldTilemap;
@@ -46,7 +48,7 @@ bool EditTilemap::mergeWith(const QUndoCommand *command) {
 
 EditLayout::EditLayout(RegionMap *map, QString layer, int index, QList<LayoutSquare> oldLayout, QList<LayoutSquare> newLayout, QUndoCommand *parent)
     : QUndoCommand(parent) {
-    setText("Edit Layout");
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Edit Layout"));
 
     this->map = map;
     this->layer = layer;
@@ -93,7 +95,7 @@ bool EditLayout::mergeWith(const QUndoCommand *command) {
 ResizeRMLayout::ResizeRMLayout(RegionMap *map, int oldWidth, int oldHeight, int newWidth, int newHeight,
         QMap<QString, QList<LayoutSquare>> oldLayouts, QMap<QString, QList<LayoutSquare>> newLayouts, QUndoCommand *parent)
     : QUndoCommand(parent) {
-    setText("Change Layout Dimensions");
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Change Layout Dimensions"));
 
     this->map = map;
     this->oldWidth = oldWidth;
@@ -141,7 +143,7 @@ bool ResizeRMLayout::mergeWith(const QUndoCommand *command) {
 
 EditEntry::EditEntry(RegionMap *map, QString section, MapSectionEntry oldEntry, MapSectionEntry newEntry, QUndoCommand *parent)
     : QUndoCommand(parent) {
-    setText("Change Entry for " + section);
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Change Entry for ") + section);
 
     this->map = map;
     this->section = section;
@@ -183,7 +185,7 @@ bool EditEntry::mergeWith(const QUndoCommand *command) {
 
 AddEntry::AddEntry(RegionMap *map, QString section, MapSectionEntry oldEntry, MapSectionEntry newEntry, QUndoCommand *parent)
     : EditEntry(map, section, oldEntry, newEntry, parent) {
-    setText("Add Entry for " + section);
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Add Entry for ") + section);
 }
 
 void AddEntry::redo() {
@@ -206,7 +208,7 @@ void AddEntry::undo() {
 
 RemoveEntry::RemoveEntry(RegionMap *map, QString section, MapSectionEntry oldEntry, MapSectionEntry newEntry, QUndoCommand *parent)
     : EditEntry(map, section, oldEntry, newEntry, parent) {
-    setText("Remove Entry for " + section);
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Remove Entry for ") + section);
 }
 
 void RemoveEntry::redo() {
@@ -230,7 +232,7 @@ void RemoveEntry::undo() {
 ResizeTilemap::ResizeTilemap(RegionMap *map, QByteArray oldTilemap, QByteArray newTilemap,
         int oldWidth, int oldHeight, int newWidth, int newHeight, QUndoCommand *parent) 
     : EditTilemap(map, oldTilemap, newTilemap, -1, parent) {
-    setText("Resize Tilemap");
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Resize Tilemap"));
 
     this->oldWidth = oldWidth;
     this->oldHeight = oldHeight;
@@ -262,7 +264,7 @@ void ResizeTilemap::undo() {
 
 ClearEntries::ClearEntries(RegionMap *map, QHash<QString, MapSectionEntry> entries, QUndoCommand *parent)
     : QUndoCommand(parent) {
-    setText("Clear Entries");
+    setText(QCoreApplication::translate("RegionMapEditCommands", "Clear Entries"));
 
     this->map = map;
     this->entries = entries;
