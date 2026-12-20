@@ -99,13 +99,30 @@
                </widget>
               </item>
               <item row="5" column="0">
+               <widget class="QLabel" name="label_Language">
+                <property name="text">
+                 <string>Language</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="NoScrollComboBox" name="comboBox_Language">
+                <property name="toolTip">
+                 <string>Changes to the language will take effect after restarting Porymap.</string>
+                </property>
+                <property name="editable">
+                 <bool>false</bool>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="0">
                <widget class="QLabel" name="label_ColorSpace">
                 <property name="text">
                  <string>Image Export Color Space</string>
                 </property>
                </widget>
               </item>
-              <item row="5" column="1">
+              <item row="6" column="1">
                <widget class="NoScrollComboBox" name="comboBox_ColorSpace">
                 <property name="toolTip">
                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The color space to use for exported images. If &amp;quot;---&amp;quot; is set, no color space will be used for the exported image. For details on each color space, see Qt's manual page for QColorSpace.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>

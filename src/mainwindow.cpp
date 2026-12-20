@@ -48,6 +48,7 @@
 #include <QSignalBlocker>
 #include <QSet>
 #include <QLoggingCategory>
+#include <QProcess>
 
 // We only publish release binaries for Windows and macOS.
 // This is relevant for the update promoter, which alerts users of a new release.
@@ -65,9 +66,6 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow),
     isProgrammaticEventTabChange(false)
 {
-    QCoreApplication::setOrganizationName("pret");
-    QCoreApplication::setApplicationName("porymap");
-    QCoreApplication::setApplicationVersion(PORYMAP_VERSION);
     QApplication::setApplicationDisplayName(QApplication::applicationName());
     QApplication::setWindowIcon(QIcon(":/icons/porymap-icon-2.ico"));
     connect(qApp, &QApplication::applicationStateChanged, this, &MainWindow::showFileWatcherWarning);
@@ -185,7 +183,6 @@ void MainWindow::setWindowDisabled(bool disabled) {
 }
 
 void MainWindow::initWindow() {
-    porymapConfig.load();
     this->initLogStatusBar();
     this->initCustomUI();
     this->initExtraSignals();
@@ -3052,6 +3049,32 @@ void MainWindow::on_actionPreferences_triggered() {
         connect(preferenceEditor, &PreferenceEditor::preferencesSaved, editor, &Editor::updateEvents);
         connect(preferenceEditor, &PreferenceEditor::scriptSettingsChanged, editor->project, &Project::readEventScriptLabels);
         connect(preferenceEditor, &PreferenceEditor::reloadProjectRequested, this, &MainWindow::on_action_Reload_Project_triggered);
+        connect(preferenceEditor, &PreferenceEditor::restartRequested, this, [this] {
+            if (!closeSupplementaryWindows())
+                return;
+            if (isProjectOpen() && this->editor->project->hasUnsavedChanges()) {
+                auto reply = SaveChangesMessage::show(tr("The project"), this);
+                if (reply == QMessageBox::Yes) {
+                    if (!this->editor->saveAll()) {
+                        RecentErrorMessage::show(tr("Failed to save some project changes."), this);
+                        return;
+                    }
+                } else if (reply != QMessageBox::No) {
+                    return;
+                }
+            }
+            saveGlobalConfigs();
+            const bool started = QProcess::startDetached(QCoreApplication::applicationFilePath(),
+                                                         QCoreApplication::arguments().mid(1),
+                                                         QDir::currentPath());
+            if (!started) {
+                ErrorMessage::show(tr("Failed to restart Porymap."), this);
+                return;
+            }
+            if (this->editor && this->editor->project)
+                this->editor->closeProject();
+            QCoreApplication::quit();
+        }, Qt::QueuedConnection);
     }
 
     Util::show(preferenceEditor);

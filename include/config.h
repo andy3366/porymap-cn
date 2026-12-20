@@ -125,6 +125,7 @@ public:
     bool tilesetCheckerboardFill;
     bool newMapHeaderSectionExpanded;
     QString theme;
+    QString language;
     QString wildMonChartTheme;
     QString textEditorOpenFolder;
     QString textEditorGotoLine;

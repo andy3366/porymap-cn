@@ -357,6 +357,7 @@ void PorymapConfig::reset() {
     this->tilesetCheckerboardFill = true;
     this->newMapHeaderSectionExpanded = false;
     this->theme = "default";
+    this->language = "system";
     this->wildMonChartTheme = "";
     this->textEditorOpenFolder = "";
     this->textEditorGotoLine = "";
@@ -504,6 +505,8 @@ void PorymapConfig::parseConfigKeyValue(QString key, QString value) {
         this->newMapHeaderSectionExpanded = getConfigBool(key, value);
     } else if (key == "theme") {
         this->theme = value;
+    } else if (key == "language") {
+        this->language = value;
     } else if (key == "wild_mon_chart_theme") {
         this->wildMonChartTheme = value;
     } else if (key == "text_editor_open_directory") {
@@ -648,6 +651,7 @@ QMap<QString, QString> PorymapConfig::getKeyValueMap() {
     map.insert("tileset_checkerboard_fill", this->tilesetCheckerboardFill ? "1" : "0");
     map.insert("new_map_header_section_expanded", this->newMapHeaderSectionExpanded ? "1" : "0");
     map.insert("theme", this->theme);
+    map.insert("language", this->language);
     map.insert("wild_mon_chart_theme", this->wildMonChartTheme);
     map.insert("text_editor_open_directory", this->textEditorOpenFolder);
     map.insert("text_editor_goto_line", this->textEditorGotoLine);

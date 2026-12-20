@@ -4,6 +4,7 @@
 #include "message.h"
 
 #include <QAbstractButton>
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QDirIterator>
 #include <QFontDialog>
@@ -19,6 +20,7 @@ PreferenceEditor::PreferenceEditor(QWidget *parent) :
 
     ui->comboBox_ColorSpace->setMinimumContentsLength(0);
     ui->comboBox_ApplicationTheme->setMinimumContentsLength(0);
+    ui->comboBox_Language->setMinimumContentsLength(0);
 
     connect(ui->buttonBox, &QDialogButtonBox::clicked, this, &PreferenceEditor::dialogButtonClicked);
 
@@ -58,6 +60,23 @@ void PreferenceEditor::initFields() {
     }
     ui->comboBox_ApplicationTheme->addItems(themes);
 
+    ui->comboBox_Language->addItem(tr("System"), "system");
+    ui->comboBox_Language->addItem(QStringLiteral("en_US"), "en_US");
+
+    const QString translationsPath = QCoreApplication::applicationDirPath() + "/translations";
+    QDirIterator translationIt(translationsPath, {"*.qm"}, QDir::Files);
+    static const QRegularExpression translationFileRegex("^([a-z]{2}_[A-Z]{2})\\.qm$");
+    while (translationIt.hasNext()) {
+        translationIt.next();
+        const auto match = translationFileRegex.match(translationIt.fileName());
+        if (!match.hasMatch())
+            continue;
+
+        const QString localeName = match.captured(1);
+        if (ui->comboBox_Language->findData(localeName) < 0)
+            ui->comboBox_Language->addItem(localeName, localeName);
+    }
+
     static const QMap<QString, int> colorSpaces = {
         {"---",           0},
         {"sRGB",          QColorSpace::SRgb},
@@ -79,6 +98,8 @@ void PreferenceEditor::initFields() {
 
 void PreferenceEditor::updateFields() {
     ui->comboBox_ApplicationTheme->setTextItem(porymapConfig.theme);
+    int languageIndex = ui->comboBox_Language->findData(porymapConfig.language);
+    ui->comboBox_Language->setCurrentIndex(languageIndex >= 0 ? languageIndex : 0);
     if (porymapConfig.eventSelectionShapeMode == QGraphicsPixmapItem::MaskShape) {
         ui->radioButton_OnSprite->setChecked(true);
     } else if (porymapConfig.eventSelectionShapeMode == QGraphicsPixmapItem::BoundingRectShape) {
@@ -117,6 +138,12 @@ void PreferenceEditor::saveFields() {
     if (ui->comboBox_ApplicationTheme->currentText() != porymapConfig.theme) {
         porymapConfig.theme = ui->comboBox_ApplicationTheme->currentText();
         changedTheme = true;
+    }
+
+    bool changedLanguage = false;
+    if (ui->comboBox_Language->currentData().toString() != porymapConfig.language) {
+        porymapConfig.language = ui->comboBox_Language->currentData().toString();
+        changedLanguage = true;
     }
 
     auto scriptAutocompleteMode = ScriptAutocompleteMode::MapOnly;
@@ -164,6 +191,24 @@ void PreferenceEditor::saveFields() {
 
     porymapConfig.save();
     emit preferencesSaved();
+
+    if (changedLanguage) {
+        Message message(QMessageBox::Information,
+                        tr("Please restart Porymap to apply the language change."),
+                        QMessageBox::NoButton, this);
+        auto *restartButton = message.addButton(tr("Restart Now"), QMessageBox::AcceptRole);
+        message.setDefaultButton(restartButton);
+        // Handle Esc/close via the reject button so only "Restart Now" restarts.
+        QAbstractButton *cancelButton = message.addButton(tr("Later"), QMessageBox::RejectRole);
+        message.setEscapeButton(cancelButton);
+        bool restart = false;
+        connect(restartButton, &QAbstractButton::clicked, &message, [&restart] { restart = true; });
+        message.exec();
+        if (!restart)
+            return;
+        emit restartRequested();
+        return;
+    }
 
     if (needsProjectReload) {
         auto message = tr("Some changes will only take effect after reloading the project. Reload the project now?");

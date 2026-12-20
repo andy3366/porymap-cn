@@ -322,6 +322,19 @@ FORMS    += forms/mainwindow.ui \
     forms/wildmonsearch.ui \
     forms/resizelayoutpopup.ui
 
+TRANSLATIONS = $$files($$PWD/translations/*.ts)
+CONFIG += lrelease
+LRELEASE_DIR = .
+
+# Copy translations to the translations/ directory.
+QMAKE_POST_LINK =
+for(translation, TRANSLATIONS) {
+    qm = $$basename(translation)
+    qm = $$replace(qm, \\.[^.]+$, .qm)
+    !isEmpty(QMAKE_POST_LINK): QMAKE_POST_LINK += $$escape_expand(\\n\\t)
+    QMAKE_POST_LINK += $(QINSTALL) $(OBJECTS_DIR)$$qm $(OBJECTS_DIR)translations/$$qm
+}
+
 RESOURCES += \
     resources/images.qrc \
     resources/themes.qrc \

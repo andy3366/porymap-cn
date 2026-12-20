@@ -26,6 +26,7 @@ signals:
     void themeChanged(const QString &theme);
     void scriptSettingsChanged(ScriptAutocompleteMode mode);
     void reloadProjectRequested();
+    void restartRequested();
 
 private:
     Ui::PreferenceEditor *ui;

@@ -36,7 +36,7 @@ Qt %3 (%4)
     <message>
         <location filename="../src/ui/eventframes.cpp" line="+476"/>
         <source>An optional, unique name to use to refer to this object in scripts. If no name is given you can refer to this object using its &apos;object id&apos; number.</source>
-        <translation>用于在脚本中引用此NPC的名称。如果未指定，可以使用'人物事件ID'编号引用。</translation>
+        <translation>用于在脚本中引用此NPC的名称。如果未指定，可以使用&apos;人物事件ID&apos;编号引用。</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -275,7 +275,7 @@ Qt %3 (%4)
     <message>
         <location line="+0"/>
         <source>Value</source>
-        <translation type="unfinished"></translation>
+        <translation>值</translation>
     </message>
     <message>
         <location line="+104"/>
@@ -584,7 +584,7 @@ Qt %3 (%4)
         <location line="+2"/>
         <location line="+1812"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>删除</translation>
     </message>
     <message>
         <location line="-1750"/>
@@ -734,7 +734,7 @@ Are you sure you want to delete this event?</source>
     <message>
         <location line="+2"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>组</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1201,7 +1201,7 @@ Are you sure you want to delete this event?</source>
     </message>
     <message>
         <location line="+36"/>
-        <location filename="../src/mainwindow.cpp" line="+268"/>
+        <location filename="../src/mainwindow.cpp" line="+265"/>
         <source>Open Map Scripts</source>
         <translation>打开地图脚本</translation>
     </message>
@@ -1771,12 +1771,12 @@ Are you sure you want to delete this event?</source>
     <message>
         <location line="+38"/>
         <source>Map</source>
-        <translation type="unfinished"></translation>
+        <translation>地图</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Events</source>
-        <translation type="unfinished"></translation>
+        <translation>事件</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1786,7 +1786,7 @@ Are you sure you want to delete this event?</source>
     <message>
         <location line="+1"/>
         <source>Connections</source>
-        <translation type="unfinished"></translation>
+        <translation>连接</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2079,11 +2079,12 @@ Make sure you selected the correct project directory (the one used to make your 
     </message>
     <message>
         <location line="+168"/>
+        <location line="+1057"/>
         <source>Failed to save some project changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-1050"/>
         <source>Reload your map in-game!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2133,7 +2134,12 @@ Make sure you selected the correct project directory (the one used to make your 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+299"/>
+        <location line="+287"/>
+        <source>Failed to restart Porymap.</source>
+        <translation>重启 Porymap 失败。</translation>
+    </message>
+    <message>
+        <location line="+36"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For instance, most floor metatiles in a cave have the metatile behavior &lt;b&gt;MB_CAVE&lt;/b&gt;, but the floor space in front of an exit will have &lt;b&gt;MB_SOUTH_ARROW_WARP&lt;/b&gt;, which is treated specially in your project&apos;s code to allow a Warp Event to warp the player. &lt;br&gt;&lt;br&gt;You can see in the status bar what behavior a metatile has when you mouse over it, or by selecting it in the Tileset Editor. The warning will disappear when the warp is positioned on a metatile with a behavior known to allow warps.&lt;br&gt;&lt;br&gt;&lt;b&gt;Note&lt;/b&gt;: Not all Warp Events that show this warning are incorrect! For example some warps may function as a 1-way entrance, and others may have the metatile underneath them changed programmatically.&lt;br&gt;&lt;br&gt;You can disable this warning or edit the list of behaviors that silence this warning under &lt;b&gt;Options -&gt; Project Settings...&lt;/b&gt;&lt;br&gt;&lt;/html&gt;&lt;/body&gt;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2158,7 +2164,8 @@ Make sure you selected the correct project directory (the one used to make your 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-192"/>
+        <location line="+250"/>
         <source>The project</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2462,7 +2469,7 @@ Make sure you selected the correct project directory (the one used to make your 
         <location line="+4"/>
         <location line="+77"/>
         <source>Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>布局</translation>
     </message>
     <message>
         <location line="-92"/>
@@ -3304,7 +3311,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location filename="../src/ui/eventframes.cpp" line="-690"/>
         <source>An optional, unique name to use to refer to this object in scripts. If no name is given you can refer to this object using its &apos;object id&apos; number.</source>
-        <translation>用于在脚本中引用此NPC的名称。如果未指定，可以使用'人物事件ID'编号引用。</translation>
+        <translation>用于在脚本中引用此NPC的名称。如果未指定，可以使用&apos;人物事件ID&apos;编号引用。</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -3607,7 +3614,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+3"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>删除</translation>
     </message>
     <message>
         <location line="+67"/>
@@ -3705,6 +3712,16 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     </message>
     <message>
         <location line="+14"/>
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Changes to the language will take effect after restarting Porymap.</source>
+        <translation>语言更改将在重启 Porymap 后生效。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Image Export Color Space</source>
         <translation>图像导出色彩空间</translation>
     </message>
@@ -3808,7 +3825,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+7"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, the list of suggestions when typing in an Event&apos;s Script field will include script labels from the current map&apos;s scripts file, scripts in-use by the map&apos;s other events, and all script files in the &lt;span style=&quot; font-family:&apos;SFMono-Regular&apos;,&apos;Menlo&apos;,&apos;Monaco&apos;,&apos;Consolas&apos;,&apos;Liberation Mono&apos;,&apos;Courier New&apos;,&apos;Courier&apos;,&apos;monospace&apos;; font-size:11px; color:#e74c3c; background-color:#ffffff;&quot;&gt;data_scripts_folders &lt;/span&gt;folder.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果选中，在事件脚本字段中输入时，建议列表将包含当前地图脚本文件中的脚本标签、地图其他事件正在使用的脚本，以及 &lt;span style=&quot; font-family:'SFMono-Regular','Menlo','Monaco','Consolas','Liberation Mono','Courier New','Courier','monospace'; font-size:11px; color:#e74c3c; background-color:#ffffff;&quot;&gt;data_scripts_folders &lt;/span&gt;文件夹中的所有脚本文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果选中，在事件脚本字段中输入时，建议列表将包含当前地图脚本文件中的脚本标签、地图其他事件正在使用的脚本，以及 &lt;span style=&quot; font-family:&apos;SFMono-Regular&apos;,&apos;Menlo&apos;,&apos;Monaco&apos;,&apos;Consolas&apos;,&apos;Liberation Mono&apos;,&apos;Courier New&apos;,&apos;Courier&apos;,&apos;monospace&apos;; font-size:11px; color:#e74c3c; background-color:#ffffff;&quot;&gt;data_scripts_folders &lt;/span&gt;文件夹中的所有脚本文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3896,13 +3913,33 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
         <translation>例如：code --goto %F:%L</translation>
     </message>
     <message>
-        <location filename="../src/ui/preferenceeditor.cpp" line="+33"/>
+        <location filename="../src/ui/preferenceeditor.cpp" line="+35"/>
         <location line="+4"/>
         <source>Font reset!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+24"/>
+        <source>System</source>
+        <translation>跟随系统</translation>
+    </message>
+    <message>
+        <location line="+134"/>
+        <source>Please restart Porymap to apply the language change.</source>
+        <translation>请重启 Porymap 以应用语言更改。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restart Now</source>
+        <translation>立即重启</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Later</source>
+        <translation>稍后</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Some changes will only take effect after reloading the project. Reload the project now?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3910,7 +3947,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
 <context>
     <name>ProjectConfig</name>
     <message>
-        <location filename="../src/config.cpp" line="+1177"/>
+        <location filename="../src/config.cpp" line="+1181"/>
         <source>Project Configuration</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4280,7 +4317,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+3"/>
         <source>Enable &apos;Allow Running/Biking/Escaping&apos;</source>
-        <translation>启用'允许跑步/骑行/逃脱'默认选项</translation>
+        <translation>启用&apos;允许跑步/骑行/逃脱&apos;默认选项</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -4290,7 +4327,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+3"/>
         <source>Enable &apos;Floor Number&apos;</source>
-        <translation>启用'楼层编号'</translation>
+        <translation>启用&apos;楼层编号&apos;</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -4480,7 +4517,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+3"/>
         <source>Output &apos;callback&apos; field</source>
-        <translation>输出'callback'字段</translation>
+        <translation>输出&apos;callback&apos;字段</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -4490,7 +4527,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+3"/>
         <source>Output &apos;isCompressed&apos; field</source>
-        <translation>输出'isCompressed'字段</translation>
+        <translation>输出&apos;isCompressed&apos;字段</translation>
     </message>
     <message>
         <location line="+31"/>
@@ -4615,7 +4652,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+7"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maps cannot have more than this number of events in each event group. Object events are additionally limited by &apos;define_obj_event_count&apos; on the Identifiers tab.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;地图在每个事件组中不能拥有超过此数量的事件。人物事件还受到标识符标签页中'define_obj_event_count'的限制。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;地图在每个事件组中不能拥有超过此数量的事件。人物事件还受到标识符标签页中&apos;define_obj_event_count&apos;的限制。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -4635,17 +4672,17 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+7"/>
         <source>Enable &apos;Requires Itemfinder&apos; for Hidden Items</source>
-        <translation>为 Hidden Items 启用'需要道具探测仪'</translation>
+        <translation>为 Hidden Items 启用&apos;需要道具探测仪&apos;</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Enable &apos;Quantity&apos; for Hidden Items</source>
-        <translation>为 Hidden Items 启用'数量'</translation>
+        <translation>为 Hidden Items 启用&apos;数量&apos;</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Enable &apos;Respawn Map/NPC&apos; for Heal Locations</source>
-        <translation>为 Heal Locations 启用'重生地图/NPC'</translation>
+        <translation>为 Heal Locations 启用&apos;重生地图/NPC&apos;</translation>
     </message>
     <message>
         <location line="+44"/>
@@ -4705,12 +4742,12 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+1"/>
         <source>Red</source>
-        <translation type="unfinished"></translation>
+        <translation>红</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Green</source>
-        <translation type="unfinished"></translation>
+        <translation>绿</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -4821,7 +4858,7 @@ The specified map width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+24"/>
         <source>Resize Tilemap</source>
-        <translation type="unfinished"></translation>
+        <translation>调整 Tilemap 尺寸</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -5127,12 +5164,12 @@ Use pokeruby defaults
     <message>
         <location line="+14"/>
         <source>Width</source>
-        <translation type="unfinished"></translation>
+        <translation>宽度</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Height</source>
-        <translation type="unfinished"></translation>
+        <translation>高度</translation>
     </message>
     <message>
         <location line="+29"/>
@@ -5447,7 +5484,7 @@ Use pokeruby defaults
     <message>
         <location filename="../forms/resizelayoutpopup.ui" line="+14"/>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>对话框</translation>
     </message>
     <message>
         <location line="+18"/>
@@ -6074,7 +6111,7 @@ The specified layout width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location line="+6"/>
         <source>The variable by which the script is triggered. The script is triggered when this variable&apos;s value matches &apos;Var Value&apos;.</source>
-        <translation>触发脚本的变量。当此变量的值与'Var 值'匹配时，脚本将被触发。</translation>
+        <translation>触发脚本的变量。当此变量的值与&apos;Var 值&apos;匹配时，脚本将被触发。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -6145,7 +6182,7 @@ The specified layout width and height was: (%4 + %1) * (%5 + %2) = %6</source>
     <message>
         <location filename="../src/ui/eventframes.cpp" line="-131"/>
         <source>An optional, unique name to use to refer to this warp from other warps. If no name is given you can refer to this warp using its &apos;warp id&apos; number.</source>
-        <translation>用于在其他出入口中引用此出入口的名称。如果未指定，可以使用'出入口ID'编号来引用。</translation>
+        <translation>用于在其他出入口中引用此出入口的名称。如果未指定，可以使用&apos;出入口ID&apos;编号来引用。</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -6277,7 +6314,7 @@ Click this warning for more details.</source>
     <message>
         <location filename="../src/ui/wildmonsearch.cpp" line="+31"/>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>组</translation>
     </message>
     <message>
         <location line="+0"/>

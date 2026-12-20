@@ -1,7 +1,11 @@
 #include "mainwindow.h"
 #include "loadingscreen.h"
+#include "config.h"
 
 #include <QApplication>
+#include <QLocale>
+#include <QRegularExpression>
+#include <QTranslator>
 
 int main(int argc, char *argv[])
 {
@@ -10,6 +14,22 @@ int main(int argc, char *argv[])
 
     QApplication a(argc, argv);
     a.setStyle("fusion");
+
+    QCoreApplication::setOrganizationName("pret");
+    QCoreApplication::setApplicationName("porymap");
+    QCoreApplication::setApplicationVersion(PORYMAP_VERSION);
+    porymapConfig.load();
+
+    QTranslator translator;
+    QString language = porymapConfig.language;
+    if (language == "system")
+        language = QLocale().name();
+    static const QRegularExpression localeRegex("^[a-z]{2}_[A-Z]{2}$");
+    if (localeRegex.match(language).hasMatch()) {
+        const QString translationsPath = QCoreApplication::applicationDirPath() + "/translations";
+        if (translator.load(translationsPath + "/" + language + ".qm"))
+            QCoreApplication::installTranslator(&translator);
+    }
 
     porysplash = new PorymapLoadingScreen;
 
