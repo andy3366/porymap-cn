@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "loadingscreen.h"
 #include "config.h"
+#include "log.h"
 
 #include <QApplication>
 #include <QLocale>
@@ -18,6 +19,7 @@ int main(int argc, char *argv[])
     QCoreApplication::setOrganizationName("pret");
     QCoreApplication::setApplicationName("porymap");
     QCoreApplication::setApplicationVersion(PORYMAP_VERSION);
+    logInit();
     porymapConfig.load();
 
     QTranslator translator;
