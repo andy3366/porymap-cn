@@ -4,6 +4,7 @@
 #include "log.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QLocale>
 #include <QRegularExpression>
 #include <QTranslator>
@@ -29,7 +30,9 @@ int main(int argc, char *argv[])
     static const QRegularExpression localeRegex("^[a-z]{2}_[A-Z]{2}$");
     if (localeRegex.match(language).hasMatch()) {
         const QString translationsPath = QCoreApplication::applicationDirPath() + "/translations";
-        if (translator.load(translationsPath + "/" + language + ".qm"))
+        const QString fileName = language + ".qm";
+        const QStringList files = QDir(translationsPath).entryList({QStringLiteral("*.qm")}, QDir::Files);
+        if (files.contains(fileName) && translator.load(translationsPath + "/" + fileName))
             QCoreApplication::installTranslator(&translator);
     }
 
